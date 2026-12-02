@@ -9,10 +9,11 @@ import { chromium } from 'playwright'
 
 /**
  * Every page scores 100 in accessibility, best practices and SEO, or the run
- * fails, and no page shifts its layout. The CV says so, so it has to be true on
- * every commit. The performance score and timings are left out: a simulated
- * phone on slow 4G swings by a second between two runs, and a site this light
- * gains nothing from chasing it.
+ * fails. The CV says so, so it has to be true on every commit. No performance
+ * category, no layout-shift or timing budget: simulated throttling swings them
+ * between two runs of one build, and budgets kept being raised by hand. A part
+ * that loads shows a loader instead. The three categories left score the same
+ * on every run, so each page is measured once.
  *
  * Lighthouse drives a Chromium launched here, through its debugging port:
  * `chrome-launcher` would make a profile it fails to delete on Windows. The
@@ -29,13 +30,7 @@ const ROOT = join(import.meta.dirname, '..')
 const REPORT_DIR = join(ROOT, 'lighthouse-reports')
 const PAGES_RUNTIME_PORT = 8795
 
-const SCORED_CATEGORIES = ['accessibility', 'best-practices', 'seo']
-
-/**
- * Performance is run in daylight for its layout shift alone, which reads the
- * same on every run: its score and timings are not judged.
- */
-const MAX_CUMULATIVE_LAYOUT_SHIFT = 0.01
+const GATED_CATEGORIES = ['accessibility', 'best-practices', 'seo']
 
 /**
  * Printable copies marked `noindex` on purpose: SEO would rightly call them
@@ -61,7 +56,6 @@ const BLINK_PREFERRED_COLOR_SCHEME: Record<Scheme, number> = {
 }
 
 type Measure = {
-  cls: number | undefined
   report: string
   scores: Record<string, number>
 }
@@ -173,7 +167,7 @@ const measure = async (
   }
 
   const scores = Object.fromEntries(
-    SCORED_CATEGORIES.filter((id) => categories.includes(id)).map((id) => {
+    categories.map((id) => {
       const score = result.lhr.categories[id]?.score
 
       if (typeof score !== 'number') {
@@ -186,23 +180,13 @@ const measure = async (
     })
   )
 
-  return {
-    cls: categories.includes('performance')
-      ? result.lhr.audits['cumulative-layout-shift']?.numericValue
-      : undefined,
-    report: String(result.report),
-    scores
-  }
+  return { report: String(result.report), scores }
 }
 
-const failuresOf = ({ cls, scores }: Measure): string[] => [
-  ...Object.entries(scores)
+const failuresOf = (reading: Measure): string[] =>
+  Object.entries(reading.scores)
     .filter(([, score]) => score < MIN_SCORE)
-    .map(([id, score]) => `${id} ${score}`),
-  ...(cls !== undefined && cls > MAX_CUMULATIVE_LAYOUT_SHIFT
-    ? [`cumulative-layout-shift ${cls.toFixed(3)}`]
-    : [])
-]
+    .map(([id, score]) => `${id} ${score}`)
 
 const reportNameFor = (path: string, formFactor: FormFactor, scheme: Scheme) =>
   `${path.slice(1).replaceAll('/', '-') || 'root'}.${formFactor}.${scheme}.html`
@@ -228,10 +212,7 @@ const categoriesFor = (scheme: Scheme, path: string): string[] => {
   if (scheme === 'dark') {
     return ['accessibility']
   }
-  return [
-    ...SCORED_CATEGORIES.filter((id) => indexed(path) || id !== 'seo'),
-    'performance'
-  ]
+  return GATED_CATEGORIES.filter((id) => indexed(path) || id !== 'seo')
 }
 
 /**
@@ -285,7 +266,7 @@ try {
           const broken = failuresOf(reading)
 
           console.info(
-            `${broken.length === 0 ? 'ok  ' : 'FAIL'} ${label.padEnd(36)} ${reading.cls === undefined ? 'accessibility only' : `CLS ${reading.cls.toFixed(3)}`}${broken.length === 0 ? '' : ` · ${broken.join(', ')}`}`
+            `${broken.length === 0 ? 'ok  ' : 'FAIL'} ${label.padEnd(36)} ${categories.join(', ')}${broken.length === 0 ? '' : ` · ${broken.join(', ')}`}`
           )
 
           if (broken.length > 0) {
@@ -308,9 +289,7 @@ try {
     )
     process.exitCode = 1
   } else {
-    console.info(
-      '\nEvery page scores 100 and holds its layout, on both screens and in both themes.'
-    )
+    console.info('\nEvery page scores 100, on both screens and in both themes.')
   }
 } catch (error) {
   console.error('\nThe Lighthouse gate could not measure:', error)

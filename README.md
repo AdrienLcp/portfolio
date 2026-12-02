@@ -55,7 +55,8 @@ secrets and what to do when a step breaks: [`docs/operations/`](docs/operations/
 - **Supply chain.** `minimumReleaseAge` in `pnpm-workspace.yaml` keeps pnpm from
   installing a release younger than a day: most hijacked npm versions are pulled
   within hours.
-- **Lighthouse.** `pnpm lighthouse` audits every page on the built `dist`;
+- **Lighthouse.** `pnpm lighthouse` audits every page on the built `dist` for
+  accessibility, best practices and SEO, each at 100, with no performance budget;
   `pnpm lighthouse /en /fr/about` audits those paths only, while iterating.
 
 ## Tests
