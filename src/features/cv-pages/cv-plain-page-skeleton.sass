@@ -1,4 +1,4 @@
-@use '../../presentation/styles/bones'
+@use '@adrienlcp/styles/skeleton'
 @use '../../presentation/styles/typography'
 @use './cv-layout'
 
@@ -11,13 +11,11 @@
     @include cv-layout.plain-sheet
 
     span
-      @include bones.line
+      @include skeleton.line
 
       &:first-child
         font-size: var(--text-plain-name)
+        width: 40%
 
-        &::before
-          width: 40%
-
-      &:nth-child(3n)::before
+      &:nth-child(3n)
         width: 65%

@@ -1,5 +1,6 @@
 @use '@adrienlcp/styles/reduced-motion.css'
 @use '@adrienlcp/styles/reset.css'
+@use '@adrienlcp/styles/skeleton'
 @use '@adrienlcp/theme-preference/color-scheme.css'
 @use './focus'
 @use './fonts'
@@ -33,7 +34,7 @@
     text-decoration-thickness: var(--stroke-hair)
     text-underline-offset: var(--underline-offset)
 
-  // A press whose page is still downloading: set by the page transition.
+  // A press whose page is still downloading: set by AriaRouterProvider.
   a[data-pending]
     cursor: progress
     opacity: 0.6
@@ -47,3 +48,6 @@
   ::selection
     background: var(--selection)
     color: var(--ink)
+
+// The page and its skeleton cross-fade through NavigationStage's two names.
+@include skeleton.view-transitions

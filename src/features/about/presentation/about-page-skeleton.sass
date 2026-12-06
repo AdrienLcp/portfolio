@@ -1,4 +1,6 @@
+@use '@adrienlcp/styles/skeleton'
 @use '../../../presentation/styles/bones'
+@use '../../../presentation/styles/layout'
 @use './about-layout'
 
 @layer components
@@ -8,34 +10,52 @@
   .about-skeleton-hero
     @include about-layout.hero
 
+    > div
+      display: grid
+      align-content: start
+
   .about-skeleton-name
     @include about-layout.name
 
   .about-skeleton-role
     @include about-layout.role
-    @include bones.line(70%)
+    @include skeleton.line(70%)
+
+    margin-top: calc(var(--space-2xs) + (1lh - 0.75em) / 2)
 
   .about-skeleton-lead
     @include about-layout.lead
 
-    span
-      @include bones.line
+    // Its lines' margins hold each line's box: a grid keeps them from collapsing.
+    display: grid
+    align-content: start
 
-      &:last-child::before
+    span
+      @include skeleton.line
+
+      &:last-child
         width: 55%
+
+      // The lead sets in three lines once its column is wide enough.
+      @include layout.container-wide(30rem)
+        &:last-child
+          display: none
+
+        &:nth-child(3)
+          width: 55%
 
   .about-skeleton-status
     @include about-layout.status
 
     span
-      @include bones.line(12rem)
+      @include skeleton.line(12rem)
 
-      & + span::before
+      & + span
         width: 16rem
 
   .about-skeleton-photo
     @include about-layout.photo
-    @include bones.bone(var(--radius-m))
+    @include skeleton.bone(var(--radius-m))
 
   .about-skeleton-section
     @include about-layout.section
@@ -45,11 +65,11 @@
 
   .about-skeleton-section-title
     @include about-layout.section-title
-    @include bones.line(10ch)
+    @include bones.cap-top-line(10ch)
 
-    margin-bottom: calc(var(--space-opening) - var(--space-2xs))
+    margin-bottom: calc(var(--space-opening) - var(--space-2xs) + (0.5lh - 0.393em) / 2)
 
   .about-skeleton-step
-    @include bones.bone(var(--radius-l))
+    @include skeleton.bone(var(--radius-l))
 
     height: 12rem

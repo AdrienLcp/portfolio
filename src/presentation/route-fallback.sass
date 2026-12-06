@@ -1,4 +1,4 @@
-@use './styles/bones'
+@use '@adrienlcp/styles/skeleton'
 @use './styles/layout'
 
 @layer components
@@ -10,4 +10,4 @@
     // Nothing else holds it back a beat: the page it waits for may be in hand
     // before the beat is over.
     .page-skeleton
-      @include bones.after-a-beat
+      @include skeleton.after-a-beat

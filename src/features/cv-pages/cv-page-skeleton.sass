@@ -1,4 +1,4 @@
-@use '../../presentation/styles/bones'
+@use '@adrienlcp/styles/skeleton'
 @use './cv-layout'
 
 @layer components
@@ -18,7 +18,7 @@
     @include cv-layout.downloads
 
     span
-      @include bones.control(12rem)
+      @include skeleton.control(12rem)
 
       & + span
         width: 10rem
@@ -27,10 +27,14 @@
     max-width: var(--measure-lead)
     width: 100%
 
-    span
-      @include bones.line(100%)
+    // Its lines' margins hold each line's box: a grid keeps them from collapsing.
+    display: grid
+    align-content: start
 
-      & + span::before
+    span
+      @include skeleton.line(100%)
+
+      & + span
         width: 60%
 
   .cv-skeleton-desk
@@ -42,16 +46,14 @@
     padding: var(--space-l) var(--gutter-right) var(--space-2xl) var(--gutter-left)
 
     span
-      @include bones.line
+      @include skeleton.line
 
-      &:nth-child(odd)::before
+      &:nth-child(odd)
         width: 70%
 
   .cv-skeleton-name
     font-size: var(--text-2xl)
-
-    &::before
-      width: 60%
+    width: 60%
 
   @include cv-layout.a4-on-screen
     .cv-skeleton-desk

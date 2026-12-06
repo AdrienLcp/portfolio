@@ -1,6 +1,5 @@
 import { WaitingStatus } from '@adrienlcp/react'
 import type React from 'react'
-import { useLayoutEffect } from 'react'
 
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 
@@ -19,14 +18,6 @@ export const PageSkeleton: React.FC<PageSkeletonProps> = ({
   skeleton: Skeleton
 }) => {
   const { translate } = useI18n()
-
-  /**
-   * The page lands at the top: so does its skeleton, before the frame that
-   * shows it, so the page takes the skeleton's boxes where they stand.
-   */
-  useLayoutEffect(() => {
-    window.scrollTo({ behavior: 'instant', left: 0, top: 0 })
-  }, [])
 
   return (
     <div className='page-skeleton'>

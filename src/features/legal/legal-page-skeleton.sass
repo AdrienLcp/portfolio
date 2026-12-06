@@ -1,3 +1,4 @@
+@use '@adrienlcp/styles/skeleton'
 @use '../../presentation/styles/bones'
 @use './legal-layout'
 
@@ -14,10 +15,14 @@
   .legal-skeleton-intro
     @include legal-layout.intro
 
-    span
-      @include bones.line
+    // Its lines' margins hold each line's box: a grid keeps them from collapsing.
+    display: grid
+    align-content: start
 
-      & + span::before
+    span
+      @include skeleton.line
+
+      & + span
         width: 50%
 
   .legal-skeleton-section
@@ -25,7 +30,7 @@
 
   .legal-skeleton-heading
     @include legal-layout.heading
-    @include bones.line(12ch)
+    @include bones.cap-top-line(12ch)
 
   .legal-skeleton-text
     @include legal-layout.text
@@ -33,7 +38,7 @@
     gap: 0
 
     span
-      @include bones.line
+      @include skeleton.line
 
-      &:last-child::before
+      &:last-child
         width: 70%

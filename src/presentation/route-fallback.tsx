@@ -40,7 +40,7 @@ export const RouteFallback: React.FC = () => {
     >
       <div aria-busy='true' className='route-fallback'>
         {skeleton !== null && (
-          <ViewTransition default='none' exit='skeleton-out'>
+          <ViewTransition default='none' exit='fade-leave'>
             <PageSkeleton skeleton={skeleton} />
           </ViewTransition>
         )}

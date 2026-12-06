@@ -1,7 +1,8 @@
-import { AriaRouterProvider } from '@adrienlcp/react-router'
+import { AriaRouterProvider, NavigationStage } from '@adrienlcp/react-router'
 import type React from 'react'
 import { useEffect, useRef } from 'react'
 import {
+  type Location,
   Outlet,
   ScrollRestoration,
   useLocation,
@@ -12,12 +13,13 @@ import { localizeProfile } from '@/features/profile/profile'
 import { PROFILE } from '@/features/profile/profile-content'
 import { currentYear } from '@/infrastructure/clock'
 import { useRouteData } from '@/infrastructure/router/navigation'
+import { skeletonAt } from '@/infrastructure/router/page-skeletons'
 import { AppShell } from '@/presentation/app-shell'
 import { focusMain } from '@/presentation/components/main'
 import { useHydrationMark } from '@/presentation/hydration-mark'
 import { i18n } from '@/presentation/i18n/i18n'
 import type { Locale } from '@/presentation/i18n/locale'
-import { PageTransition } from '@/presentation/page-transition'
+import { PageSkeleton } from '@/presentation/page-skeleton'
 import { SiteFooter } from '@/presentation/site-footer'
 import { SiteHeader } from '@/presentation/site-header'
 
@@ -57,6 +59,13 @@ const useFocusMainOnNavigation = (): void => {
   }, [pathname])
 }
 
+/** The skeleton of the page a slow navigation is downloading, if it has one. */
+const skeletonOf = ({ pathname }: Location): React.ReactNode => {
+  const skeleton = skeletonAt(pathname)
+
+  return skeleton === null ? null : <PageSkeleton skeleton={skeleton} />
+}
+
 export const RootRoute: React.FC = () => {
   useHydrationMark()
   useFocusMainOnNavigation()
@@ -71,9 +80,9 @@ export const RootRoute: React.FC = () => {
         }
         header={isBare ? null : <SiteHeader />}
       >
-        <PageTransition>
+        <NavigationStage skeletonOf={skeletonOf}>
           <Outlet />
-        </PageTransition>
+        </NavigationStage>
       </AppShell>
       <ScrollRestoration />
     </AriaRouterProvider>
