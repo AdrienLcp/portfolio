@@ -1,0 +1,40 @@
+@use '../../presentation/styles/layout'
+@use '../../presentation/styles/typography'
+
+/// The contact page's boxes, drawn by the page and by its skeleton alike.
+
+@mixin page
+  @include layout.page
+
+@mixin hero
+  @include layout.container
+  @include layout.sheet
+
+  display: grid
+  gap: var(--space-l)
+  padding-block: var(--space-masthead) var(--space-chapter)
+
+@mixin lead
+  @include typography.lead
+
+  font-size: var(--text-contact-lead)
+  max-width: 30rem
+
+@mixin address
+  @include typography.display
+
+  font-size: clamp(var(--text-3xl), 11.5cqi, 10rem)
+  overflow-wrap: anywhere
+
+@mixin actions
+  display: flex
+  flex-wrap: wrap
+  gap: var(--space-xs)
+
+@mixin standing
+  display: grid
+  gap: var(--space-xs)
+  margin-top: var(--space-l)
+
+  p
+    max-width: var(--measure-lead)

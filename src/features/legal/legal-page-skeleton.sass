@@ -1,0 +1,39 @@
+@use '../../presentation/styles/bones'
+@use './legal-layout'
+
+@layer components
+  .legal-skeleton
+    @include legal-layout.page
+
+  .legal-skeleton-masthead
+    @include legal-layout.masthead
+
+  .legal-skeleton-title
+    @include legal-layout.title
+
+  .legal-skeleton-intro
+    @include legal-layout.intro
+
+    span
+      @include bones.line
+
+      & + span::before
+        width: 50%
+
+  .legal-skeleton-section
+    @include legal-layout.section
+
+  .legal-skeleton-heading
+    @include legal-layout.heading
+    @include bones.line(12ch)
+
+  .legal-skeleton-text
+    @include legal-layout.text
+
+    gap: 0
+
+    span
+      @include bones.line
+
+      &:last-child::before
+        width: 70%

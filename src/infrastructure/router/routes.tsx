@@ -2,7 +2,7 @@ import type { LoaderFunction, Params, RouteObject } from 'react-router'
 
 import { NotFoundPage } from '@/features/not-found/not-found-page'
 import { LocalePrefixedRoutes } from '@/infrastructure/router/locale-prefixed-routes'
-import { localizedPaths } from '@/infrastructure/router/navigation'
+import { BARE_PATHS, localizedPaths } from '@/infrastructure/router/navigation'
 import { NegotiatedLocaleRedirect } from '@/infrastructure/router/negotiated-locale-redirect'
 import { RootRoute, rootLoader } from '@/infrastructure/router/root-route'
 import { ErrorScreen } from '@/presentation/error-screen'
@@ -116,9 +116,6 @@ const loaderFor = {
       slug: params.slug ?? ''
     })
 } satisfies Record<LocalizedPath, LoaderFunction>
-
-/** Pages printed bare, without the site's header and footer. */
-const BARE_PATHS: ReadonlySet<LocalizedPath> = new Set([localizedPaths.cvPlain])
 
 const routeFor = (path: LocalizedPath): RouteObject => ({
   handle: { isBare: BARE_PATHS.has(path) },

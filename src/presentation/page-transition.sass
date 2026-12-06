@@ -5,6 +5,13 @@
 ::view-transition-new(.page-in)
   animation: page-in var(--transition-base) var(--ease-out) var(--transition-fast) both
 
+// A page landing on its own skeleton takes the same boxes: the two cross-fade.
+::view-transition-old(.skeleton-out)
+  animation: page-out var(--transition-base) var(--ease-out) both
+
+::view-transition-new(.page-reveal)
+  animation: page-in var(--transition-base) var(--ease-out) both
+
 @keyframes page-out
   to
     opacity: 0

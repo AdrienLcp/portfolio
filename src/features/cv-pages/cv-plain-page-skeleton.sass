@@ -1,0 +1,23 @@
+@use '../../presentation/styles/bones'
+@use '../../presentation/styles/typography'
+@use './cv-layout'
+
+@layer components
+  .cv-plain-skeleton
+    @include cv-layout.plain-page
+
+  .cv-plain-skeleton-sheet
+    @include typography.leading-dense
+    @include cv-layout.plain-sheet
+
+    span
+      @include bones.line
+
+      &:first-child
+        font-size: var(--text-plain-name)
+
+        &::before
+          width: 40%
+
+      &:nth-child(3n)::before
+        width: 65%

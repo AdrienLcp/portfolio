@@ -1,0 +1,42 @@
+@use '../../presentation/styles/bones'
+@use './contact-layout'
+
+@layer components
+  .contact-skeleton
+    @include contact-layout.page
+
+  .contact-skeleton-hero
+    @include contact-layout.hero
+
+  .contact-skeleton-lead
+    @include contact-layout.lead
+
+  .contact-skeleton-address
+    @include contact-layout.address
+    @include bones.line(92%)
+
+  .contact-skeleton-actions
+    @include contact-layout.actions
+
+    // Below the actions, the page keeps a line for the copy's status.
+    margin-bottom: calc(var(--space-2xs) + 1.6em)
+
+    span
+      @include bones.control(8.5rem)
+
+      & + span
+        width: 10rem
+
+  .contact-skeleton-standing
+    @include contact-layout.standing
+
+    span
+      @include bones.line(9rem)
+
+      max-width: var(--measure-lead)
+
+      & + span::before
+        width: 100%
+
+      &:last-child::before
+        width: 60%

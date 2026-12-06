@@ -1,0 +1,68 @@
+@use '../../presentation/styles/layout'
+@use '../../presentation/styles/sizes'
+@use '../../presentation/styles/typography'
+
+/// The home page's boxes, drawn by the page and by its skeleton alike.
+
+@mixin page
+  @include layout.page
+
+@mixin hero
+  @include layout.sheet
+
+  padding-block: sizes.fluid(3.2rem, 8rem) sizes.fluid(4rem, 8rem)
+
+@mixin hero-title
+  @include typography.display
+
+  font-size: var(--text-display)
+
+@mixin hero-role
+  @include typography.medium
+
+  display: block
+  margin-top: 0.08em
+
+@mixin hero-lead
+  @include typography.lead
+
+  margin-top: var(--space-lead)
+  max-width: var(--measure-sentence)
+
+@mixin hero-status
+  align-items: center
+  display: flex
+  gap: var(--space-s)
+  margin-top: var(--space-xl)
+
+  p
+    @include typography.leading-snug
+
+@mixin hero-photo
+  border-radius: 50%
+  height: 3.5rem
+  width: 3.5rem
+
+@mixin section
+  @include layout.sheet
+
+  padding-block: var(--space-chapter)
+
+@mixin section-title
+  @include typography.heading
+
+  font-size: var(--text-heading)
+
+@mixin section-intro
+  margin-top: var(--space-xs)
+  max-width: var(--measure-intro)
+
+@mixin project-list
+  list-style: none
+  margin: var(--space-opening) 0 0
+  padding: 0
+
+@mixin project-name
+  @include typography.index-name
+
+  font-size: var(--text-index)

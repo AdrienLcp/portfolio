@@ -1,0 +1,12 @@
+@use './styles/layout'
+
+@layer components
+  .page-skeleton,
+  .page-skeleton-screen,
+  .page-skeleton-screen > *
+    @include layout.page
+
+  // A page runs below the fold: the footer stays there while it downloads.
+  .page-skeleton
+    cursor: progress
+    min-block-size: 100dvh

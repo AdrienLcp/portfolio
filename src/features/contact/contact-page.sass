@@ -1,9 +1,10 @@
 @use '../../presentation/styles/layout'
 @use '../../presentation/styles/typography'
+@use './contact-layout'
 
 @layer components
   .contact-page
-    @include layout.page
+    @include contact-layout.page
 
   .contact-section-title
     @include typography.heading
@@ -12,24 +13,13 @@
 
   // The address is the page.
   .contact-hero
-    @include layout.container
-    @include layout.sheet
-
-    display: grid
-    gap: var(--space-l)
-    padding-block: var(--space-masthead) var(--space-chapter)
+    @include contact-layout.hero
 
   .contact-lead
-    @include typography.lead
-
-    font-size: var(--text-contact-lead)
-    max-width: 30rem
+    @include contact-layout.lead
 
   .contact-address
-    @include typography.display
-
-    font-size: clamp(var(--text-3xl), 11.5cqi, 10rem)
-    overflow-wrap: anywhere
+    @include contact-layout.address
 
     a
       border-radius: var(--radius-s)
@@ -47,9 +37,7 @@
     justify-items: start
 
   .contact-actions
-    display: flex
-    flex-wrap: wrap
-    gap: var(--space-xs)
+    @include contact-layout.actions
 
   .copy-status
     @include typography.semibold
@@ -66,13 +54,10 @@
       width: var(--icon-s)
 
   .contact-standing
-    display: grid
-    gap: var(--space-xs)
-    margin-top: var(--space-l)
+    @include contact-layout.standing
 
     p
       color: var(--ink-soft)
-      max-width: var(--measure-lead)
 
     b
       @include typography.semibold

@@ -1,4 +1,5 @@
 @use '../../presentation/styles/layout'
+@use './home-layout'
 @use '../../presentation/styles/sizes'
 @use '../../presentation/styles/typography'
 
@@ -14,24 +15,18 @@
 
 @layer components
   .home-page
-    @include layout.page
-
-  .home-hero,
-  .home-section
-    @include layout.sheet
+    @include home-layout.page
 
   .home-section
-    padding-block: var(--space-chapter)
+    @include home-layout.section
 
   .section-title
-    @include typography.heading
-
-    font-size: var(--text-heading)
+    @include home-layout.section-title
 
   .section-intro
+    @include home-layout.section-intro
+
     color: var(--ink-soft)
-    margin-top: var(--space-xs)
-    max-width: var(--measure-intro)
 
   .section-actions
     display: flex
@@ -48,35 +43,23 @@
   // The first viewport: the name as large as the page allows, then the night
   // shift, then a face and the one status that matters.
   .home-hero
-    padding-block: sizes.fluid(3.2rem, 8rem) sizes.fluid(4rem, 8rem)
+    @include home-layout.hero
 
   .hero-title
-    @include typography.display
-
-    font-size: var(--text-display)
+    @include home-layout.hero-title
 
   .hero-role
-    @include typography.medium
+    @include home-layout.hero-role
 
     color: var(--ink-soft)
-    display: block
-    margin-top: 0.08em
 
   .hero-lead
-    @include typography.lead
-
-    margin-top: var(--space-lead)
-    max-width: var(--measure-sentence)
+    @include home-layout.hero-lead
 
   .hero-status
-    align-items: center
-    display: flex
-    gap: var(--space-s)
-    margin-top: var(--space-xl)
+    @include home-layout.hero-status
 
     p
-      @include typography.leading-snug
-
       color: var(--ink-soft)
 
     strong
@@ -88,11 +71,10 @@
       gap: var(--space-2xs)
 
   .hero-photo
-    border-radius: 50%
-    height: 3.5rem
+    @include home-layout.hero-photo
+
     object-fit: cover
     object-position: 50% 20%
-    width: 3.5rem
 
   .open-dot
     background: var(--violet)
@@ -103,9 +85,7 @@
 
   // The project index: names set as large as the hero, each one a toggle.
   .project-list
-    list-style: none
-    margin: var(--space-opening) 0 0
-    padding: 0
+    @include home-layout.project-list
 
   .project-row
     h3
@@ -124,9 +104,8 @@
     width: 100%
 
   .project-name
-    @include typography.index-name
+    @include home-layout.project-name
 
-    font-size: var(--text-index)
     transition: color var(--transition-base) var(--ease-out)
 
   .project-tagline

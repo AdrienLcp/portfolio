@@ -382,6 +382,10 @@ A display title up to 6rem with the app's home-screen icon on its left (0.7 of t
 
 On phones the CV reflows on Paper. From a 60rem page, and in print, it becomes an A4 sheet (210mm, 240mm from 80rem) with 14px corners and the lifted shadow on a Soft Surface desk; its type is set in em so one size scales the whole sheet. Print drops the site chrome, the shadow and the corners, and forces light inks on white.
 
+### Waits
+
+A page whose chunk takes longer than a beat (250ms) to download is drawn as its skeleton: the page's regions at their real sizes and places, built from the same layout mixins as the page (`_<page>-layout.sass`, beside it), its title in real type when the dictionary already holds it, everything else as `--bone` blocks (a text line is a 0.72em bar in a line box of the text's own height, a press a pill of control height) with a slow sheen sweeping across. The page being left fades out and the skeleton fades in; the page then cross-fades into the skeleton's boxes. Under the beat nothing new shows: every link to the page on its way dims to 60% with a progress cursor. An empty document (the SPA fallback) draws the header, the footer and the skeleton, faded in after the beat. Reduced motion stills the sheen and the fades.
+
 ## Do's and Don'ts
 
 ### Do:

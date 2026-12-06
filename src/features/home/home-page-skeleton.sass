@@ -1,0 +1,77 @@
+@use '../../presentation/styles/bones'
+@use './home-layout'
+
+@layer components
+  .home-skeleton
+    @include home-layout.page
+
+  .home-skeleton-hero
+    @include home-layout.hero
+
+  .home-skeleton-title
+    @include home-layout.hero-title
+
+  .home-skeleton-role
+    @include home-layout.hero-role
+    @include bones.line(78%)
+
+  .home-skeleton-lead
+    @include home-layout.hero-lead
+
+    span
+      @include bones.line
+
+      &:last-child::before
+        width: 60%
+
+  .home-skeleton-status
+    @include home-layout.hero-status
+
+    p
+      flex: 1
+
+    p span
+      @include bones.line(11rem)
+
+      & + span::before
+        width: 8rem
+
+  .home-skeleton-photo
+    @include home-layout.hero-photo
+    @include bones.bone(50%)
+
+    flex: none
+
+  .home-skeleton-section
+    @include home-layout.section
+
+  .home-skeleton-section-title
+    @include home-layout.section-title
+    @include bones.line(9ch)
+
+  .home-skeleton-intro
+    @include home-layout.section-intro
+
+    span
+      @include bones.line
+
+      & + span::before
+        width: 70%
+
+  .home-skeleton-names
+    @include home-layout.project-list
+
+    li
+      @include home-layout.project-name
+      @include bones.line(55%)
+
+      padding-block: var(--space-3xs)
+
+      & + li
+        margin-top: var(--space-s)
+
+      &:nth-child(2)::before
+        width: 40%
+
+      &:nth-child(3)::before
+        width: 48%

@@ -1,6 +1,7 @@
 import {
   generatePath,
   isRouteErrorResponse,
+  matchPath,
   type PathParam,
   useLoaderData,
   useLocation,
@@ -22,6 +23,12 @@ export const localizedPaths = {
   legal: '/:locale/legal',
   project: '/:locale/projects/:slug'
 } as const
+
+/** Pages printed bare, without the site's header and footer. */
+export const BARE_PATHS: ReadonlySet<string> = new Set([localizedPaths.cvPlain])
+
+export const isBarePathname = (pathname: string): boolean =>
+  [...BARE_PATHS].some((path) => matchPath(path, pathname) !== null)
 
 export const paths = {
   ...localizedPaths,

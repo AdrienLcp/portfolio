@@ -1,0 +1,28 @@
+@forward '@adrienlcp/styles/skeleton'
+
+@use '@adrienlcp/styles/skeleton'
+
+/// A line of text that has not arrived: a bone as tall as the letters, in a
+/// line box as tall as the text's own line. Set in the text's type, a
+/// skeleton's line takes the height the text will.
+@mixin line($width: 100%)
+  display: block
+
+  &::before
+    @include skeleton.bone
+
+    content: ''
+    display: inline-block
+    height: 0.72em
+    max-width: 100%
+    vertical-align: middle
+    width: $width
+
+/// A pill-shaped press that has not arrived: a link or a button drawn as a
+/// block of the control's height.
+@mixin control($width)
+  @include skeleton.bone(var(--radius-full))
+
+  display: block
+  height: var(--control-height)
+  width: $width

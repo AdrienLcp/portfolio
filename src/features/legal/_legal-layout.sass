@@ -1,0 +1,48 @@
+@use '../../presentation/styles/layout'
+@use '../../presentation/styles/typography'
+
+/// The legal page's boxes, drawn by the page and by its skeleton alike.
+
+@mixin page
+  @include layout.page
+
+  padding-bottom: var(--space-chapter)
+
+@mixin masthead
+  @include layout.sheet
+
+  padding-block: var(--space-masthead) var(--space-section)
+
+@mixin title
+  @include typography.display
+
+  font-size: var(--text-display)
+  max-width: 12em
+
+@mixin intro
+  @include typography.lead
+
+  margin-top: var(--space-lead)
+  max-width: var(--measure-sentence)
+
+@mixin section
+  @include layout.sheet
+
+  display: grid
+  gap: var(--space-s)
+  padding-block: var(--space-xl)
+
+  @include layout.two-columns
+    align-items: start
+    column-gap: var(--space-columns)
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr)
+
+@mixin heading
+  @include typography.heading
+
+  font-size: var(--text-heading)
+
+@mixin text
+  display: grid
+  gap: var(--space-s)
+  max-width: var(--measure-prose)

@@ -1,24 +1,17 @@
 @use '../../../presentation/styles/layout'
 @use '../../../presentation/styles/sizes'
 @use '../../../presentation/styles/typography'
-
-$hero-gap: sizes.fluid(2rem, 4rem)
+@use './about-layout'
 
 @layer components
   .about-page
-    @include layout.page
-
-  .about-hero,
-  .about-section
-    @include layout.sheet
+    @include about-layout.page
 
   .about-section
-    padding-block: var(--space-chapter)
+    @include about-layout.section
 
   .about-section-title
-    @include typography.heading
-
-    font-size: var(--text-heading)
+    @include about-layout.section-title
 
   .about-open-dot
     background: var(--violet)
@@ -29,40 +22,23 @@ $hero-gap: sizes.fluid(2rem, 4rem)
     width: 0.55rem
 
   .about-hero
-    align-items: end
-    display: grid
-    gap: $hero-gap
-    padding-block: var(--space-masthead) $hero-gap
-
-    @include layout.two-columns
-      grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem)
+    @include about-layout.hero
 
   .about-name
-    @include typography.display
-
-    font-size: var(--text-display)
+    @include about-layout.name
 
   .about-role
-    @include typography.role-large
+    @include about-layout.role
 
     color: var(--ink-soft)
-    font-size: var(--text-about-role)
-    margin-top: var(--space-2xs)
 
   .about-lead
-    @include typography.lead
-
-    margin-top: var(--space-lead)
-    max-width: var(--measure-sentence)
+    @include about-layout.lead
 
   .about-status
-    display: grid
-    gap: var(--space-3xs)
-    margin-top: var(--space-xl)
+    @include about-layout.status
 
     p
-      @include typography.leading-note
-
       color: var(--ink-soft)
 
     p:first-child
@@ -86,18 +62,12 @@ $hero-gap: sizes.fluid(2rem, 4rem)
     font-size: var(--text-xs)
 
   .about-photo
-    aspect-ratio: 4 / 5
+    @include about-layout.photo
+
     background: var(--surface)
-    border-radius: var(--radius-m)
     box-shadow: var(--shadow-lifted)
-    display: block
-    height: auto
     object-fit: cover
     object-position: 50% 30%
-    width: min(100%, 16rem)
-
-    @include layout.two-columns
-      width: min(100%, 22rem)
 
   // The road: one step after another, set apart by space, the current one on
   // a soft surface with the violet mark.

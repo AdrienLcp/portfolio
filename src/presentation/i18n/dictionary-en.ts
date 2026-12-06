@@ -16,7 +16,8 @@ export const EN_DICTIONARY = defineDictionary({
   },
   common: {
     github: 'GitHub',
-    linkedin: 'LinkedIn'
+    linkedin: 'LinkedIn',
+    loading: 'Loading the page'
   },
   contact: {
     copied: 'Address copied',

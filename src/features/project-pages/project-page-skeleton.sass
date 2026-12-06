@@ -1,0 +1,63 @@
+@use '../../presentation/styles/bones'
+@use './project-layout'
+
+@layer components
+  .project-skeleton
+    @include project-layout.page
+
+  .project-skeleton-head
+    @include project-layout.head
+
+  .project-skeleton-crumb
+    @include project-layout.crumb
+    @include bones.line(6.5rem)
+
+    line-height: var(--control-height)
+
+  .project-skeleton-name
+    @include project-layout.name
+
+  .project-skeleton-icon
+    @include project-layout.icon
+    @include bones.bone(22.5%)
+
+  .project-skeleton-title
+    @include project-layout.title
+    @include bones.line(5.5em)
+
+    flex: 1
+
+  .project-skeleton-kind
+    @include project-layout.kind
+    @include bones.line(9rem)
+
+  .project-skeleton-tagline
+    @include project-layout.tagline
+
+    span
+      @include bones.line
+
+      & + span::before
+        width: 60%
+
+  .project-skeleton-summary
+    @include project-layout.summary
+
+    span
+      @include bones.line
+
+      &:last-child::before
+        width: 45%
+
+  .project-skeleton-stack
+    @include project-layout.stack
+    @include bones.line(18rem)
+
+  .project-skeleton-actions
+    @include project-layout.actions
+
+    span
+      @include bones.control(8rem)
+
+      & + span
+        width: 9rem

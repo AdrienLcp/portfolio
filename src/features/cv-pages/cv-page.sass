@@ -1,49 +1,30 @@
 @use '@adrienlcp/styles/accessibility'
 @use '../../presentation/styles/layout'
-@use '../../presentation/styles/sizes'
 @use '../../presentation/styles/typography'
+@use './cv-layout'
 
 // The sheet's type is set in em, so one font size scales the whole CV: the
 // phone reflow, the A4 sheet on a wide screen, and the printed page.
-$a4-ratio: calc(297 / 210)
 $a4-points: 595.3
 $body-points: 8.7
 
 @layer components
   .cv-page
-    @include layout.page
+    @include cv-layout.page
 
   // ---------- the page head ----------
 
   .cv-head
-    @include layout.sheet
-
-    display: grid
-    gap: var(--space-m)
-    padding-block: sizes.fluid(1.75rem, 3rem, $to: 75rem) var(--space-lead)
-
-    @include layout.two-columns
-      align-items: end
-      column-gap: var(--space-m)
-      grid-template-columns: minmax(0, 1fr) auto
-
-      .cv-tools
-        justify-items: end
-        text-align: right
+    @include cv-layout.head
 
   .cv-title
-    @include typography.display
-
-    font-size: var(--text-cv-title)
+    @include cv-layout.title
 
   .cv-tools
-    display: grid
-    gap: var(--space-xs)
+    @include cv-layout.tools
 
   .cv-downloads
-    display: flex
-    flex-wrap: wrap
-    gap: var(--space-xs)
+    @include cv-layout.downloads
 
   .cv-tools-note
     color: var(--ink-soft)
@@ -52,7 +33,7 @@ $body-points: 8.7
   // ---------- the sheet: phone reflow first ----------
 
   .cv-desk
-    flex: 1
+    @include cv-layout.desk
 
   .cv-sheet
     padding-left: var(--gutter-left)
@@ -270,25 +251,18 @@ $body-points: 8.7
 
   @mixin a4-sheet
     .cv-desk
-      background: var(--surface)
-      padding-left: var(--gutter-left)
-      padding-right: var(--gutter-right)
-
-      padding-block: var(--space-3xl) 4rem
+      @include cv-layout.desk-at-a4
 
     .cv-sheet
-      --sheet-width: 210mm
+      @include cv-layout.sheet-at-a4
+
       --text-sheet-name: 3.6em
 
       @include typography.leading-dense
 
-      border-radius: var(--radius-m)
       box-shadow: var(--shadow-lifted)
       font-size: calc(var(--sheet-width) * #{$body-points} / #{$a4-points})
-      margin-inline: auto
-      min-height: calc(var(--sheet-width) * #{$a4-ratio})
       padding: 3.5em 3.9em
-      width: var(--sheet-width)
 
     .cv-top
       align-items: end
@@ -318,13 +292,11 @@ $body-points: 8.7
     .cv-main
       gap: 1.05em
 
-  @media screen
-    @include layout.two-columns
-      @include a4-sheet
+  @include cv-layout.a4-on-screen
+    @include a4-sheet
 
-    @include layout.container-wide(80rem)
-      .cv-sheet
-        --sheet-width: 240mm
+  .cv-sheet
+    @include cv-layout.wide-sheet
 
   @media print
     @include a4-sheet

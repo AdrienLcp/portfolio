@@ -1,53 +1,32 @@
 @use '../../presentation/styles/layout'
 @use '../../presentation/styles/typography'
+@use './legal-layout'
 
 @layer components
   .legal-page
-    @include layout.page
-
-    padding-bottom: var(--space-chapter)
-
-  .legal-masthead,
-  .legal-section
-    @include layout.sheet
+    @include legal-layout.page
 
   .legal-masthead
-    padding-block: var(--space-masthead) var(--space-section)
+    @include legal-layout.masthead
 
   .legal-title
-    @include typography.display
-
-    font-size: var(--text-display)
-    max-width: 12em
+    @include legal-layout.title
 
   .legal-intro
-    @include typography.lead
+    @include legal-layout.intro
 
     color: var(--ink-soft)
-    margin-top: var(--space-lead)
-    max-width: var(--measure-sentence)
 
   // Heading in the narrow column, text in the wide one, as every two-part
   // section of the site sets them.
   .legal-section
-    display: grid
-    gap: var(--space-s)
-    padding-block: var(--space-xl)
-
-    @include layout.two-columns
-      align-items: start
-      column-gap: var(--space-columns)
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr)
+    @include legal-layout.section
 
   .legal-heading
-    @include typography.heading
-
-    font-size: var(--text-heading)
+    @include legal-layout.heading
 
   .legal-text
-    display: grid
-    gap: var(--space-s)
-    max-width: var(--measure-prose)
+    @include legal-layout.text
 
     p
       text-wrap: pretty

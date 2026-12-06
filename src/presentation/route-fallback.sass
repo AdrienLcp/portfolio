@@ -1,4 +1,13 @@
+@use './styles/bones'
+@use './styles/layout'
+
 @layer components
   .route-fallback
+    @include layout.page
+
     background: var(--paper)
-    flex: 1
+
+    // Nothing else holds it back a beat: the page it waits for may be in hand
+    // before the beat is over.
+    .page-skeleton
+      @include bones.after-a-beat

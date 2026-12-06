@@ -1,0 +1,62 @@
+@use '../../presentation/styles/layout'
+@use '../../presentation/styles/typography'
+
+/// A project page's head, drawn by the page and by its skeleton alike.
+
+@mixin page
+  @include layout.page
+
+@mixin head
+  @include layout.sheet
+
+  padding-block: var(--space-opening) 0
+
+@mixin crumb
+  margin-inline-start: calc(-1 * var(--space-3xs))
+
+@mixin name
+  align-items: center
+  display: flex
+  gap: 0.9rem
+  margin-top: var(--space-opening)
+
+@mixin icon
+  block-size: calc(0.7 * var(--text-project-title))
+  border-radius: 22.5%
+  flex: none
+  inline-size: calc(0.7 * var(--text-project-title))
+
+@mixin title
+  @include typography.display
+
+  font-size: var(--text-project-title)
+  min-width: 0
+
+@mixin kind
+  @include typography.role
+
+  font-size: var(--text-l)
+  margin-top: var(--space-s)
+
+@mixin tagline
+  @include typography.lead
+
+  margin-top: var(--space-title)
+  max-width: var(--measure-sentence)
+
+@mixin summary
+  margin-top: var(--space-s)
+  max-width: var(--measure-summary)
+
+@mixin stack
+  @include typography.semibold
+
+  font-family: var(--font-letter)
+  margin: var(--space-l) 0 0
+
+@mixin actions
+  align-items: center
+  display: flex
+  flex-wrap: wrap
+  gap: var(--space-xs)
+  margin-top: var(--space-xl)

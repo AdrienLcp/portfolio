@@ -1,0 +1,55 @@
+@use '../../../presentation/styles/bones'
+@use './about-layout'
+
+@layer components
+  .about-skeleton
+    @include about-layout.page
+
+  .about-skeleton-hero
+    @include about-layout.hero
+
+  .about-skeleton-name
+    @include about-layout.name
+
+  .about-skeleton-role
+    @include about-layout.role
+    @include bones.line(70%)
+
+  .about-skeleton-lead
+    @include about-layout.lead
+
+    span
+      @include bones.line
+
+      &:last-child::before
+        width: 55%
+
+  .about-skeleton-status
+    @include about-layout.status
+
+    span
+      @include bones.line(12rem)
+
+      & + span::before
+        width: 16rem
+
+  .about-skeleton-photo
+    @include about-layout.photo
+    @include bones.bone(var(--radius-m))
+
+  .about-skeleton-section
+    @include about-layout.section
+
+    display: grid
+    gap: var(--space-2xs)
+
+  .about-skeleton-section-title
+    @include about-layout.section-title
+    @include bones.line(10ch)
+
+    margin-bottom: calc(var(--space-opening) - var(--space-2xs))
+
+  .about-skeleton-step
+    @include bones.bone(var(--radius-l))
+
+    height: 12rem

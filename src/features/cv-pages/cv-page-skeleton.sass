@@ -1,0 +1,67 @@
+@use '../../presentation/styles/bones'
+@use './cv-layout'
+
+@layer components
+  .cv-skeleton
+    @include cv-layout.page
+
+  .cv-skeleton-head
+    @include cv-layout.head
+
+  .cv-skeleton-title
+    @include cv-layout.title
+
+  .cv-skeleton-tools
+    @include cv-layout.tools
+
+  .cv-skeleton-downloads
+    @include cv-layout.downloads
+
+    span
+      @include bones.control(12rem)
+
+      & + span
+        width: 10rem
+
+  .cv-skeleton-note
+    max-width: var(--measure-lead)
+    width: 100%
+
+    span
+      @include bones.line(100%)
+
+      & + span::before
+        width: 60%
+
+  .cv-skeleton-desk
+    @include cv-layout.desk
+
+  .cv-skeleton-sheet
+    display: grid
+    gap: var(--space-2xs)
+    padding: var(--space-l) var(--gutter-right) var(--space-2xl) var(--gutter-left)
+
+    span
+      @include bones.line
+
+      &:nth-child(odd)::before
+        width: 70%
+
+  .cv-skeleton-name
+    font-size: var(--text-2xl)
+
+    &::before
+      width: 60%
+
+  @include cv-layout.a4-on-screen
+    .cv-skeleton-desk
+      @include cv-layout.desk-at-a4
+
+    .cv-skeleton-sheet
+      @include cv-layout.sheet-at-a4
+
+      background: var(--paper)
+      padding: 3rem 3.4rem
+
+  .cv-skeleton-sheet
+    @include cv-layout.wide-sheet

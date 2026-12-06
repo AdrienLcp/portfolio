@@ -33,6 +33,12 @@
     text-decoration-thickness: var(--stroke-hair)
     text-underline-offset: var(--underline-offset)
 
+  // A press whose page is still downloading: set by the page transition.
+  a[data-pending]
+    cursor: progress
+    opacity: 0.6
+    transition: opacity var(--transition-fast) var(--ease-out)
+
   code
     @include typography.code
 

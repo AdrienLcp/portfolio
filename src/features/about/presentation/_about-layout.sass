@@ -1,0 +1,66 @@
+@use '../../../presentation/styles/layout'
+@use '../../../presentation/styles/sizes'
+@use '../../../presentation/styles/typography'
+
+/// The about page's boxes, drawn by the page and by its skeleton alike.
+
+$hero-gap: sizes.fluid(2rem, 4rem)
+
+@mixin page
+  @include layout.page
+
+@mixin hero
+  @include layout.sheet
+
+  align-items: end
+  display: grid
+  gap: $hero-gap
+  padding-block: var(--space-masthead) $hero-gap
+
+  @include layout.two-columns
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem)
+
+@mixin name
+  @include typography.display
+
+  font-size: var(--text-display)
+
+@mixin role
+  @include typography.role-large
+
+  font-size: var(--text-about-role)
+  margin-top: var(--space-2xs)
+
+@mixin lead
+  @include typography.lead
+
+  margin-top: var(--space-lead)
+  max-width: var(--measure-sentence)
+
+@mixin status
+  display: grid
+  gap: var(--space-3xs)
+  margin-top: var(--space-xl)
+
+  p
+    @include typography.leading-note
+
+@mixin photo
+  aspect-ratio: 4 / 5
+  border-radius: var(--radius-m)
+  display: block
+  height: auto
+  width: min(100%, 16rem)
+
+  @include layout.two-columns
+    width: min(100%, 22rem)
+
+@mixin section
+  @include layout.sheet
+
+  padding-block: var(--space-chapter)
+
+@mixin section-title
+  @include typography.heading
+
+  font-size: var(--text-heading)

@@ -1,0 +1,87 @@
+@use '../../presentation/styles/layout'
+@use '../../presentation/styles/sizes'
+@use '../../presentation/styles/typography'
+
+/// The CV page's boxes, drawn by the page and by its skeleton alike.
+
+$a4-ratio: calc(297 / 210)
+
+@mixin page
+  @include layout.page
+
+@mixin head
+  @include layout.sheet
+
+  display: grid
+  gap: var(--space-m)
+  padding-block: sizes.fluid(1.75rem, 3rem, $to: 75rem) var(--space-lead)
+
+  @include layout.two-columns
+    align-items: end
+    column-gap: var(--space-m)
+    grid-template-columns: minmax(0, 1fr) auto
+
+@mixin title
+  @include typography.display
+
+  font-size: var(--text-cv-title)
+
+@mixin tools
+  display: grid
+  gap: var(--space-xs)
+
+  @include layout.two-columns
+    justify-items: end
+    text-align: right
+
+@mixin downloads
+  display: flex
+  flex-wrap: wrap
+  gap: var(--space-xs)
+
+@mixin desk
+  flex: 1
+
+/// The desk once the sheet is set at A4: a surface the sheet lies on.
+@mixin desk-at-a4
+  background: var(--surface)
+  padding-left: var(--gutter-left)
+  padding-right: var(--gutter-right)
+
+  padding-block: var(--space-3xl) 4rem
+
+/// The sheet at A4, `--sheet-width` wide.
+@mixin sheet-at-a4
+  --sheet-width: 210mm
+
+  border-radius: var(--radius-m)
+  margin-inline: auto
+  min-height: calc(var(--sheet-width) * #{$a4-ratio})
+  width: var(--sheet-width)
+
+/// Where the sheet is set at A4 on a screen, and how wide.
+@mixin a4-on-screen
+  @media screen
+    @include layout.two-columns
+      @content
+
+@mixin wide-sheet
+  @media screen
+    @include layout.container-wide(80rem)
+      --sheet-width: 240mm
+
+/// The plain CV: one column of print-sized type, in a printed page's margins.
+@mixin plain-page
+  padding: var(--page-padding-block-start) var(--gutter-right) var(--page-padding-block-end) var(--gutter-left)
+
+@mixin plain-sheet
+  --text-plain-body: 9.5pt
+  --text-plain-name: 18pt
+  --text-plain-heading: 11pt
+  --text-plain-entry: 10.5pt
+
+  display: grid
+  font-family: Arial, Helvetica, sans-serif
+  font-size: var(--text-plain-body)
+  gap: 1.2mm
+  max-width: 180mm
