@@ -34,6 +34,7 @@ export const GiftRow: React.FC = () => {
       name={translate('easterEggs.gift.title')}
       onToggle={() => setIsOpen((wasOpen) => !wasOpen)}
       ref={rowRef}
+      slug='gift'
       tagline={translate('easterEggs.gift.category')}
     >
       <div className='project-details'>

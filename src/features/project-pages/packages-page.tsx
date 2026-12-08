@@ -103,6 +103,7 @@ export const PackagesPage: React.FC<PackagesPageProps> = ({
         icon={project.icon}
         kind={translate('project.packages.kind')}
         name={project.name}
+        slug={project.slug}
         stack={project.stack}
         summary={project.summary}
         tagline={project.tagline}

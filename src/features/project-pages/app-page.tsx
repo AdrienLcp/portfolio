@@ -88,6 +88,7 @@ export const AppPage: React.FC<AppPageProps> = ({
         icon={project.icon}
         kind={release.category}
         name={project.name}
+        slug={project.slug}
         stack={project.stack}
         summary={project.summary}
         tagline={project.tagline}

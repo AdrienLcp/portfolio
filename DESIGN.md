@@ -386,6 +386,10 @@ On phones the CV reflows on Paper. From a 60rem page, and in print, it becomes a
 
 A page whose chunk takes longer than a beat (250ms) to download is drawn as its skeleton: the page's regions at their real sizes and places, built from the same layout mixins as the page (`_<page>-layout.sass`, beside it), its title in real type when the dictionary already holds it, everything else as `--bone` blocks (`skeleton.line` and `skeleton.control` from `@adrienlcp/styles`: a text line is a 0.75em bar in a box of the text's own line height, a press a pill of control height) with a slow sheen sweeping across. `NavigationStage` from `@adrienlcp/react-router` swaps them: the skeleton fades in over the page being left, which fades out only once covered, and the page lands on the skeleton's boxes the same way; a quick page-to-page move uses the same fade. Under the beat nothing new shows: every link to the page on its way (`a[data-pending]`, marked by `AriaRouterProvider`) dims to 60% with a progress cursor. An empty document (the SPA fallback) draws the header, the footer and the skeleton, faded in after the beat. Reduced motion stills the sheen and the fades.
 
+### Between pages
+
+A project's words travel with it (`Travelling`, `_page-motion.sass`): its name and tagline fly from its row in the index to its page's head and fold back into the row on the way back; between two projects, the neighbour's name rises into the next page's title while the title it leaves takes the neighbour's place, so the names trade places in the order of the index. Every other part of the page cross-fades, the arriving page carrying the paper so the one it covers never shows through. The theme opens over the screen as a circle from the slot pressed. Reduced motion swaps each in place.
+
 ## Do's and Don'ts
 
 ### Do:

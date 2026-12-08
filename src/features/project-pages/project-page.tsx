@@ -83,7 +83,8 @@ const ProjectDetail: React.FC = () => {
       ? null
       : {
           href: projectPathFor({ locale, slug: neighbour.slug }),
-          name: neighbour.name
+          name: neighbour.name,
+          slug: neighbour.slug
         }
   }
   const packagesProject = projects.data.find(isPackagesProject)

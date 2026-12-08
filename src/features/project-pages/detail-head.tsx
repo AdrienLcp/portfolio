@@ -2,6 +2,7 @@ import type React from 'react'
 
 import { projectsPathFor } from '@/infrastructure/router/navigation'
 import { SiteLink } from '@/presentation/components/site-link/site-link'
+import { Travelling } from '@/presentation/components/travelling'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 
 type DetailHeadProps = {
@@ -14,6 +15,8 @@ type DetailHeadProps = {
   /** What sort of project it is, under its name. */
   kind: string
   name: string
+  /** Names the title and the tagline for the trip from the index. */
+  slug: string
   stack: readonly string[]
   summary: string
   tagline: string
@@ -30,6 +33,7 @@ export const DetailHead: React.FC<DetailHeadProps> = ({
   icon,
   kind,
   name,
+  slug,
   stack,
   summary,
   tagline,
@@ -55,12 +59,16 @@ export const DetailHead: React.FC<DetailHeadProps> = ({
           src={icon}
           width={ICON_SIZE}
         />
-        <h1 className='detail-title' id={titleId}>
-          {name}
-        </h1>
+        <Travelling part='name' slug={slug}>
+          <h1 className='detail-title' id={titleId}>
+            {name}
+          </h1>
+        </Travelling>
       </div>
       <p className='detail-kind'>{kind}</p>
-      <p className='detail-tagline'>{tagline}</p>
+      <Travelling part='tagline' slug={slug}>
+        <p className='detail-tagline'>{tagline}</p>
+      </Travelling>
       <p className='detail-summary'>{summary}</p>
       <ul aria-label={translate('project.stack')} className='detail-stack'>
         {stack.map((technology) => (

@@ -3,6 +3,7 @@ import { useId, useRef } from 'react'
 import { Button as ReactAriaButton } from 'react-aria-components'
 
 import { Icon } from '@/presentation/components/icon'
+import { Travelling } from '@/presentation/components/travelling'
 
 import type { PreviewAnchor } from './use-following-preview'
 
@@ -16,6 +17,8 @@ type ProjectRowProps = {
   onPointAway?: () => void
   onToggle: () => void
   ref?: React.Ref<HTMLLIElement>
+  /** Names its words for the trip to the project's page. */
+  slug: string
   tagline: string
 }
 
@@ -32,6 +35,7 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({
   onPointAway,
   onToggle,
   ref,
+  slug,
   tagline
 }) => {
   const panelId = useId()
@@ -85,12 +89,16 @@ export const ProjectRow: React.FC<ProjectRowProps> = ({
           onPress={onToggle}
         >
           <span className='project-text'>
-            <span className='project-name' ref={nameRef}>
-              {name}
-            </span>
-            <span className='project-tagline' ref={taglineRef}>
-              {tagline}
-            </span>
+            <Travelling part='name' slug={slug}>
+              <span className='project-name' ref={nameRef}>
+                {name}
+              </span>
+            </Travelling>
+            <Travelling part='tagline' slug={slug}>
+              <span className='project-tagline' ref={taglineRef}>
+                {tagline}
+              </span>
+            </Travelling>
           </span>
           <span aria-hidden='true' className='project-plus'>
             <Icon name='plus' />

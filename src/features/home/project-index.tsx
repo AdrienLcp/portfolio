@@ -165,6 +165,7 @@ export const ProjectIndex: React.FC<ProjectIndexProps> = ({ projects }) => {
             onPoint={(anchor) => show(project.slug, anchor)}
             onPointAway={hide}
             onToggle={() => toggle(project.slug)}
+            slug={project.slug}
             tagline={project.tagline}
           >
             <ProjectDetails

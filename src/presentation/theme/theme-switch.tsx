@@ -1,6 +1,7 @@
 import { THEME_PREFERENCES } from '@adrienlcp/theme-preference'
 import { useThemePreference } from '@adrienlcp/theme-preference/react'
 import type React from 'react'
+import { flushSync } from 'react-dom'
 
 import { blueprintMode } from '@/features/easter-eggs/blueprint-mode'
 import { nowInMilliseconds } from '@/infrastructure/clock'
@@ -16,6 +17,33 @@ const THEME_ICONS = {
   system: 'monitor'
 } as const satisfies Record<(typeof THEME_PREFERENCES)[number], IconName>
 
+/**
+ * The new scheme opens as a circle from the slot pressed (`theme-turns` in
+ * `_page-motion.sass`): react-aria focuses a button as the press starts, so
+ * focus is on it, tapped or keyed, when the choice lands.
+ */
+const turnThemeFromPressedSlot = (turn: () => void): void => {
+  const slot = document.activeElement?.closest('.theme-switch .rail-slot')
+  if (
+    slot === null ||
+    slot === undefined ||
+    !('startViewTransition' in document)
+  ) {
+    turn()
+    return
+  }
+
+  const { height, left, top, width } = slot.getBoundingClientRect()
+  const root = document.documentElement
+  root.style.setProperty('--press-x', `${left + width / 2}px`)
+  root.style.setProperty('--press-y', `${top + height / 2}px`)
+  root.dataset.themeTurns = ''
+  const transition = document.startViewTransition(() => flushSync(turn))
+  void transition.finished.finally(() => {
+    delete root.dataset.themeTurns
+  })
+}
+
 export const ThemeSwitch: React.FC = () => {
   const translate = useTranslate()
   const { preference, setPreference } = useThemePreference(themeStore)
@@ -30,7 +58,7 @@ export const ThemeSwitch: React.FC = () => {
         label: translate(`theme.${themePreference}`)
       }))}
       onSelect={(themePreference) => {
-        setPreference(themePreference)
+        turnThemeFromPressedSlot(() => setPreference(themePreference))
         blueprintMode.recordThemeSwitch(nowInMilliseconds())
       }}
       selectedId={preference}
