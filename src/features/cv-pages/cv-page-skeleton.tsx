@@ -25,12 +25,27 @@ export const CvPageSkeleton: React.FC = () => {
       </div>
       <div className='cv-skeleton-desk'>
         <div className='cv-skeleton-sheet'>
-          <span className='cv-skeleton-name' />
-          <span />
-          <span />
-          <span />
-          <span />
-          <span />
+          <div className='cv-skeleton-top'>
+            <span className='cv-skeleton-name' />
+            <span className='cv-skeleton-role' />
+            <span className='cv-skeleton-open' />
+          </div>
+          <div className='cv-skeleton-columns'>
+            <div className='cv-skeleton-column'>
+              <span className='cv-skeleton-photo' />
+              <span className='cv-skeleton-heading' />
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className='cv-skeleton-column'>
+              <span className='cv-skeleton-heading' />
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+          </div>
         </div>
       </div>
     </div>

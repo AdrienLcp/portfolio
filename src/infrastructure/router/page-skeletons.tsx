@@ -8,7 +8,10 @@ import { CvPlainPageSkeleton } from '@/features/cv-pages/cv-plain-page-skeleton'
 import { HomePageSkeleton } from '@/features/home/home-page-skeleton'
 import { LegalPageSkeleton } from '@/features/legal/legal-page-skeleton'
 import { ProjectPageSkeleton } from '@/features/project-pages/project-page-skeleton'
-import { localizedPaths } from '@/infrastructure/router/navigation'
+import {
+  localeInPath,
+  localizedPaths
+} from '@/infrastructure/router/navigation'
 
 type LocalizedPath = (typeof localizedPaths)[keyof typeof localizedPaths]
 
@@ -26,8 +29,16 @@ const skeletonFor = {
   [localizedPaths.project]: ProjectPageSkeleton
 } satisfies Record<LocalizedPath, React.FC>
 
-/** The skeleton of the page at `pathname`, or `null` where no page waits to load. */
+/**
+ * The skeleton of the page at `pathname`, or `null` where no page waits to
+ * load. A path whose first segment is no locale matches `/:locale` all the
+ * same, and is redirected to another page.
+ */
 export const skeletonAt = (pathname: string): React.FC | null => {
+  if (localeInPath(pathname) === null) {
+    return null
+  }
+
   const path = Object.values(localizedPaths).find(
     (candidate) => matchPath(candidate, pathname) !== null
   )

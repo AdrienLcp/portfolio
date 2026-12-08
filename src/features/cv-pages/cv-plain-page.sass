@@ -3,15 +3,7 @@
 
 @layer components
   \:root:has(.cv-plain-page)
-    --gutter: 14mm
-    --page-padding: 8mm
-
-    background: oklch(1 0 0)
-    color-scheme: light
-
-    body
-      background: oklch(1 0 0)
-      color: oklch(0 0 0)
+    @include cv-layout.plain-root
 
   .cv-plain-page
     @include cv-layout.plain-page

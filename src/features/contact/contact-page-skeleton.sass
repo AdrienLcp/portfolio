@@ -1,5 +1,6 @@
 @use '@adrienlcp/styles/skeleton'
 @use '../../presentation/styles/bones'
+@use '../../presentation/styles/layout'
 @use './contact-layout'
 
 @layer components
@@ -23,22 +24,114 @@
     margin-bottom: calc(var(--space-2xs) + 1.6em)
 
     span
-      @include skeleton.control(8.5rem)
+      @include skeleton.control(9.5rem)
 
       & + span
-        width: 10rem
+        width: 10.75rem
 
   .contact-skeleton-standing
     @include contact-layout.standing
 
-    span
-      @include skeleton.line(9rem)
+    p
+      display: grid
+      align-content: start
 
-      max-width: var(--measure-lead)
+    p span
+      @include skeleton.line
 
-      & + span
-        width: 100%
+  .contact-skeleton-open
+    @include skeleton.line(8rem)
 
-      // 60% of the measure the line above fills.
+  // Four lines on a phone, three, then two once the measure is reached.
+  .contact-skeleton-standing p span:last-child
+    width: 60%
+
+  @include layout.container-wide(30rem)
+    .contact-skeleton-standing p span
+      &:nth-child(3)
+        width: 60%
+
       &:last-child
-        width: min(60%, 0.6 * var(--measure-lead))
+        display: none
+
+  @include layout.container-wide(36rem)
+    .contact-skeleton-standing p span
+      &:nth-child(2)
+        width: 60%
+
+      &:nth-child(3)
+        display: none
+
+  .contact-skeleton-note
+    @include contact-layout.note-section
+
+  .contact-skeleton-note-title
+    @include contact-layout.note-title
+    @include bones.cap-top-line(11ch)
+
+  .contact-skeleton-note-intro
+    @include contact-layout.note-intro-text
+
+    display: grid
+    align-content: start
+
+    span
+      @include skeleton.line
+
+      &:last-child
+        width: 50%
+
+  .contact-skeleton-form
+    @include contact-layout.note-form
+
+  .contact-skeleton-pair
+    @include contact-layout.note-pair
+
+  .contact-skeleton-field
+    @include contact-layout.note-field
+
+  .contact-skeleton-label
+    @include skeleton.line(5rem)
+
+  .contact-skeleton-box
+    @include contact-layout.note-box
+    @include skeleton.bone(var(--radius-s))
+
+    display: block
+    // An empty box holds one line of the field's type, as the input does.
+    height: calc(1lh + 2 * var(--space-2xs) + 2 * var(--stroke-hair))
+
+  .contact-skeleton-area
+    @include contact-layout.note-area
+
+    height: calc(7lh + 2 * var(--space-2xs) + 2 * var(--stroke-hair))
+
+  .contact-skeleton-hint
+    @include contact-layout.note-hint
+    @include skeleton.line(80%)
+
+  .contact-skeleton-send
+    @include contact-layout.note-send
+
+  .contact-skeleton-press
+    @include skeleton.control(9.25rem)
+
+  .contact-skeleton-relay
+    @include contact-layout.note-relay
+
+    display: grid
+    align-content: start
+
+    span
+      @include skeleton.line
+
+      &:last-child
+        width: 70%
+
+    // Three lines on a phone, two beside the press.
+    @include layout.container-wide(30rem)
+      span:nth-child(2)
+        width: 70%
+
+      span:last-child
+        display: none

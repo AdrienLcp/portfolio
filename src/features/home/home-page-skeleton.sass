@@ -42,10 +42,10 @@
       flex: 1
 
     p span
-      @include skeleton.line(11rem)
+      @include skeleton.line(6.25rem)
 
       & + span
-        width: 8rem
+        width: 3.5rem
 
   .home-skeleton-photo
     @include home-layout.hero-photo
@@ -78,21 +78,56 @@
   .home-skeleton-names
     @include home-layout.project-list
 
-    display: grid
-    align-content: start
+  .home-skeleton-row
+    @include home-layout.project-row
 
-    li
-      @include home-layout.project-name
-      @include skeleton.line(55%)
+  .home-skeleton-toggle
+    @include home-layout.project-toggle
 
-      // The row's padding, outside the bone.
-      margin-block: calc(var(--space-3xs) + (1lh - 0.75em) / 2)
+  .home-skeleton-text
+    @include home-layout.project-text
 
-      & + li
-        margin-top: calc(var(--space-s) + var(--space-3xs) + (1lh - 0.75em) / 2)
+    // Where it is a column, the words would stretch it across the row.
+    flex: 1
 
-      &:nth-child(2)
-        width: 40%
+  // A line set on the baseline, so the row lines the name and the tagline up
+  // on it as it does the words. The negative margin keeps it inside the line
+  // box of the name's tight leading, which would otherwise grow.
+  .home-skeleton-name span,
+  .home-skeleton-tagline span
+    @include skeleton.bone
 
-      &:nth-child(3)
-        width: 48%
+    display: inline-block
+    height: 0.75em
+    margin-top: -0.25em
+    vertical-align: baseline
+
+  .home-skeleton-name
+    @include home-layout.project-name
+
+    display: block
+
+    span
+      width: 2.2em
+
+  .home-skeleton-row:nth-child(2) .home-skeleton-name span
+    width: 3.3em
+
+  .home-skeleton-row:nth-child(3) .home-skeleton-name span
+    width: 3.9em
+
+  .home-skeleton-tagline
+    @include home-layout.project-tagline
+
+    display: block
+    width: 100%
+
+    span
+      width: 100%
+
+      & + span
+        width: 70%
+
+  .home-skeleton-plus
+    @include home-layout.project-plus
+    @include skeleton.bone(50%)

@@ -1,6 +1,7 @@
 @use '@adrienlcp/styles/skeleton'
 @use '../../../presentation/styles/bones'
 @use '../../../presentation/styles/layout'
+@use '../../../presentation/styles/typography'
 @use './about-layout'
 
 @layer components
@@ -47,10 +48,13 @@
   .about-skeleton-status
     @include about-layout.status
 
+    // The status line, then the stack in smaller type, each in its own line box.
     span
+      @include typography.leading-note
       @include skeleton.line(12rem)
 
       & + span
+        font-size: var(--text-xs)
         width: 16rem
 
   .about-skeleton-photo
@@ -69,7 +73,11 @@
 
     margin-bottom: calc(var(--space-opening) - var(--space-2xs) + (0.5lh - 0.393em) / 2)
 
+  // A step's height: its lines stacked on a phone, side by side on two columns.
   .about-skeleton-step
     @include skeleton.bone(var(--radius-l))
 
-    height: 12rem
+    height: 17rem
+
+    @include layout.two-columns
+      height: 10rem

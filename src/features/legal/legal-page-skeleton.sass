@@ -1,5 +1,6 @@
 @use '@adrienlcp/styles/skeleton'
 @use '../../presentation/styles/bones'
+@use '../../presentation/styles/layout'
 @use './legal-layout'
 
 @layer components
@@ -22,8 +23,16 @@
     span
       @include skeleton.line
 
-      & + span
+      &:last-child
         width: 50%
+
+      // The intro sets in three lines once its column is wide enough.
+      @include layout.container-wide(30rem)
+        &:last-child
+          display: none
+
+        &:nth-child(3)
+          width: 50%
 
   .legal-skeleton-section
     @include legal-layout.section
@@ -35,10 +44,31 @@
   .legal-skeleton-text
     @include legal-layout.text
 
-    gap: 0
+    p
+      display: grid
+      align-content: start
 
     span
       @include skeleton.line
 
+  // A paragraph of three lines on a phone, two once its column is wide enough.
+  .legal-skeleton-paragraph span:last-child
+    width: 60%
+
+  @include layout.container-wide(30rem)
+    .legal-skeleton-paragraph span
+      &:nth-child(2)
+        width: 60%
+
       &:last-child
-        width: 70%
+        display: none
+
+  .legal-skeleton-aside
+    font-size: var(--text-xs)
+
+  // The host's address, one short line each.
+  .legal-skeleton-address span
+    width: 9rem
+
+    &:first-child
+      width: 7rem

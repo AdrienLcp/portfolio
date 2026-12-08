@@ -3,16 +3,6 @@
 @use '../../presentation/styles/sizes'
 @use '../../presentation/styles/typography'
 
-/// Where a pointer can hover and the window leaves room beside the names, the
-/// index previews; anywhere else the names stand on their own.
-@mixin previews
-  @media (hover: hover) and (pointer: fine) and (width > 48rem)
-    @content
-
-@mixin touch-or-narrow
-  @media (hover: none), (pointer: coarse), (width <= 48rem)
-    @content
-
 @layer components
   .home-page
     @include home-layout.page
@@ -88,20 +78,15 @@
     @include home-layout.project-list
 
   .project-row
+    @include home-layout.project-row
+
     h3
       font: inherit
 
-    & + .project-row
-      margin-top: sizes.fluid(0.3rem, 0.75rem, $to: 75rem)
-
   .project-toggle
-    align-items: baseline
-    display: flex
-    flex-wrap: wrap
-    gap: var(--space-3xs) sizes.fluid(1rem, 2rem)
-    padding: var(--space-3xs) 0
+    @include home-layout.project-toggle
+
     text-align: start
-    width: 100%
 
   .project-name
     @include home-layout.project-name
@@ -109,24 +94,19 @@
     transition: color var(--transition-base) var(--ease-out)
 
   .project-tagline
-    @include typography.leading-note
+    @include home-layout.project-tagline
 
     color: var(--ink-soft)
-    max-width: var(--measure-tagline)
     transition: color var(--transition-base) var(--ease-out)
 
   .project-plus
-    align-self: center
+    @include home-layout.project-plus
+
     background: var(--surface)
-    border-radius: 50%
     color: var(--ink)
     display: grid
-    flex: none
-    height: 2.5rem
-    margin-inline-start: auto
     place-items: center
     transition: rotate var(--transition-slow) var(--ease-out), background-color var(--transition-fast) var(--ease-out), color var(--transition-fast) var(--ease-out), scale var(--transition-fast) var(--ease-out)
-    width: 2.5rem
 
   .project-toggle[data-hovered] .project-name,
   .project-toggle[data-pressed] .project-name,
@@ -255,27 +235,12 @@
       &.current
         opacity: 1
 
-  @include previews
+  @include home-layout.previews
     .project-preview
       display: block
 
-    .project-text
-      display: contents
-
-  @include touch-or-narrow
-    .project-toggle
-      align-items: center
-      flex-wrap: nowrap
-      gap: var(--space-s)
-
-    .project-text
-      display: flex
-      flex-direction: column
-      gap: 0.35rem
-      min-width: 0
-
-    .project-row + .project-row
-      margin-top: var(--space-l)
+  .project-text
+    @include home-layout.project-text
 
   @container (width <= 48rem)
     .project-panel-body
@@ -337,7 +302,7 @@
   .shelf-hint
     color: var(--ink-soft)
 
-  @include previews
+  @include home-layout.previews
     .shelf-list li:not(:last-child)::after
       @include typography.bold
       @include typography.leading-entry
@@ -347,7 +312,7 @@
       font-family: var(--font-letter)
       font-size: var(--text-shelf)
 
-  @include touch-or-narrow
+  @include home-layout.touch-or-narrow
     .shelf-list
       flex-direction: column
       gap: var(--space-s)

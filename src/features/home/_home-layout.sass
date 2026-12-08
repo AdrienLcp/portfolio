@@ -4,6 +4,16 @@
 
 /// The home page's boxes, drawn by the page and by its skeleton alike.
 
+/// Where a pointer can hover and the window leaves room beside the names, the
+/// index previews; anywhere else the names stand on their own.
+@mixin previews
+  @media (hover: hover) and (pointer: fine) and (width > 48rem)
+    @content
+
+@mixin touch-or-narrow
+  @media (hover: none), (pointer: coarse), (width <= 48rem)
+    @content
+
 @mixin page
   @include layout.page
 
@@ -66,3 +76,51 @@
   @include typography.index-name
 
   font-size: var(--text-index)
+
+/// On a row's own class: `& + &` spaces it from the row above.
+@mixin project-row
+  & + &
+    margin-top: sizes.fluid(0.3rem, 0.75rem, $to: 75rem)
+
+  @include touch-or-narrow
+    & + &
+      margin-top: var(--space-l)
+
+/// The name, its tagline beside it, the press to unfold it at the far end; on
+/// a phone the tagline goes under the name.
+@mixin project-toggle
+  align-items: baseline
+  display: flex
+  flex-wrap: wrap
+  gap: var(--space-3xs) sizes.fluid(1rem, 2rem)
+  padding: var(--space-3xs) 0
+  width: 100%
+
+  @include touch-or-narrow
+    align-items: center
+    flex-wrap: nowrap
+    gap: var(--space-s)
+
+/// The name and the tagline: a column on a phone, the toggle's own items otherwise.
+@mixin project-text
+  @include previews
+    display: contents
+
+  @include touch-or-narrow
+    display: flex
+    flex-direction: column
+    gap: 0.35rem
+    min-width: 0
+
+@mixin project-tagline
+  @include typography.leading-note
+
+  max-width: var(--measure-tagline)
+
+@mixin project-plus
+  align-self: center
+  border-radius: 50%
+  flex: none
+  height: 2.5rem
+  margin-inline-start: auto
+  width: 2.5rem

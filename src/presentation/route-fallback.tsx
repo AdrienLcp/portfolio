@@ -1,3 +1,4 @@
+import { WaitingStatus } from '@adrienlcp/react'
 import type React from 'react'
 import { ViewTransition } from 'react'
 import { useLocation } from 'react-router'
@@ -16,14 +17,38 @@ import { SiteHeader } from '@/presentation/site-header'
 import './route-fallback.sass'
 
 /**
+ * Every page is prerendered, so the empty shell is only ever served, with a
+ * 404 status and this tag, on a path no page was built for: whatever path
+ * pattern it matches, no page of that shape lands there.
+ */
+const isNoPageShell = (): boolean =>
+  document.querySelector('meta[name="robots"][content="noindex"]') !== null
+
+/** The wait for a screen whose shape is not known yet, said in words. */
+const WaitInWords: React.FC = () => {
+  const { translate } = useI18n()
+  const label = translate('common.loading')
+
+  return (
+    <div className='route-fallback-words'>
+      <p aria-hidden='true' className='route-fallback-words-label'>
+        {label}
+      </p>
+      <WaitingStatus label={label} />
+    </div>
+  )
+}
+
+/**
  * What an empty document shows while its first page downloads: the frame the
- * page will sit in, and the page drawn as its skeleton once the wait outlasts
- * a beat. A prerendered document keeps its own paint instead.
+ * page will sit in and, once the wait outlasts a beat, the page drawn as its
+ * skeleton where the address names one, the wait in words otherwise. A
+ * prerendered document keeps its own paint instead.
  */
 export const RouteFallback: React.FC = () => {
   const { locale } = useI18n()
   const { pathname } = useLocation()
-  const skeleton = skeletonAt(pathname)
+  const skeleton = isNoPageShell() ? null : skeletonAt(pathname)
   const isBare = isBarePathname(pathname)
 
   return (
@@ -39,11 +64,13 @@ export const RouteFallback: React.FC = () => {
       header={isBare ? null : <SiteHeader />}
     >
       <div aria-busy='true' className='route-fallback'>
-        {skeleton !== null && (
-          <ViewTransition default='none' exit='fade-leave'>
+        <ViewTransition default='none' exit='fade-leave'>
+          {skeleton === null ? (
+            <WaitInWords />
+          ) : (
             <PageSkeleton skeleton={skeleton} />
-          </ViewTransition>
-        )}
+          )}
+        </ViewTransition>
       </div>
     </AppShell>
   )

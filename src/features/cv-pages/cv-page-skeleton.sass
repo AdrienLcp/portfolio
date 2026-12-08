@@ -1,4 +1,7 @@
 @use '@adrienlcp/styles/skeleton'
+@use '../../presentation/styles/bones'
+@use '../../presentation/styles/layout'
+@use '../../presentation/styles/typography'
 @use './cv-layout'
 
 @layer components
@@ -18,14 +21,19 @@
     @include cv-layout.downloads
 
     span
-      @include skeleton.control(12rem)
+      @include skeleton.control(10.5rem)
 
       & + span
-        width: 10rem
+        width: 8.5rem
 
+  // As wide as the sentence it stands for, which sets the tools' column
+  // beside the title.
   .cv-skeleton-note
     max-width: var(--measure-lead)
     width: 100%
+
+    @include layout.two-columns
+      width: var(--measure-lead)
 
     // Its lines' margins hold each line's box: a grid keeps them from collapsing.
     display: grid
@@ -41,19 +49,56 @@
     @include cv-layout.desk
 
   .cv-skeleton-sheet
-    display: grid
-    gap: var(--space-2xs)
-    padding: var(--space-l) var(--gutter-right) var(--space-2xl) var(--gutter-left)
+    @include cv-layout.sheet
 
-    span
+    background: var(--paper)
+
+  .cv-skeleton-top
+    @include cv-layout.top
+
+  .cv-skeleton-name
+    @include cv-layout.name
+    @include bones.cap-top-line(60%)
+
+  // The role and the standing sit on lines trimmed to their words.
+  .cv-skeleton-role,
+  .cv-skeleton-open
+    @include typography.leading-solid
+
+    font-family: var(--font-letter)
+
+  .cv-skeleton-role
+    font-size: var(--text-sheet-entry)
+
+    @include skeleton.line(45%)
+
+  .cv-skeleton-open
+    @include skeleton.line(6.5em)
+
+  .cv-skeleton-columns
+    @include cv-layout.columns
+
+  .cv-skeleton-column
+    @include cv-layout.column
+
+    > span:not(.cv-skeleton-photo, .cv-skeleton-heading)
       @include skeleton.line
 
       &:nth-child(odd)
         width: 70%
 
-  .cv-skeleton-name
-    font-size: var(--text-2xl)
-    width: 60%
+  .cv-skeleton-heading
+    @include typography.heading
+    @include bones.cap-top-line(40%)
+
+    font-size: var(--text-sheet-heading)
+
+  .cv-skeleton-photo
+    @include cv-layout.photo
+    @include skeleton.bone(var(--radius-photo))
+
+  .cv-skeleton-column > .cv-skeleton-heading
+    margin-bottom: calc((0.5lh - 0.393em) / 2 + 0.5em)
 
   @include cv-layout.a4-on-screen
     .cv-skeleton-desk
@@ -61,9 +106,27 @@
 
     .cv-skeleton-sheet
       @include cv-layout.sheet-at-a4
+      @include cv-layout.sheet-type-at-a4
 
-      background: var(--paper)
-      padding: 3rem 3.4rem
+    .cv-skeleton-top
+      @include cv-layout.top-at-a4
+
+    .cv-skeleton-name,
+    .cv-skeleton-role
+      grid-column: 1
+
+    .cv-skeleton-open
+      grid-column: 2
+      grid-row: 2
+
+    .cv-skeleton-columns
+      @include cv-layout.columns-at-a4
+
+    .cv-skeleton-column
+      @include cv-layout.column-at-a4
+
+    .cv-skeleton-photo
+      @include cv-layout.photo-at-a4
 
   .cv-skeleton-sheet
     @include cv-layout.wide-sheet

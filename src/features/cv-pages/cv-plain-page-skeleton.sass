@@ -3,6 +3,9 @@
 @use './cv-layout'
 
 @layer components
+  \:root:has(.cv-plain-skeleton)
+    @include cv-layout.plain-root
+
   .cv-plain-skeleton
     @include cv-layout.plain-page
 

@@ -1,5 +1,7 @@
 @use '@adrienlcp/styles/skeleton'
 @use './styles/layout'
+@use './styles/sizes'
+@use './styles/typography'
 
 @layer components
   .route-fallback
@@ -7,7 +9,21 @@
 
     background: var(--paper)
 
-    // Nothing else holds it back a beat: the page it waits for may be in hand
-    // before the beat is over.
-    .page-skeleton
+    // Nothing else holds them back a beat: the page they wait for may be in
+    // hand before the beat is over.
+    .page-skeleton,
+    .route-fallback-words-label
       @include skeleton.after-a-beat
+
+  // Where the page that lands, the not-found one, sets its title: inside its
+  // card, which stands as far in as the room around it.
+  .route-fallback-words
+    @include layout.sheet
+
+    flex: 1
+    padding: calc(#{sizes.fluid(2.4rem, 6rem, $to: 85.5rem)} + var(--space-card)) var(--space-card)
+
+  .route-fallback-words-label
+    @include typography.lead
+
+    color: var(--ink-soft)

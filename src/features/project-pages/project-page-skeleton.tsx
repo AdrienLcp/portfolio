@@ -21,8 +21,13 @@ export const ProjectPageSkeleton: React.FC = () => (
         <span />
         <span />
         <span />
+        <span />
+        <span />
       </p>
-      <span className='project-skeleton-stack' />
+      <p className='project-skeleton-stack'>
+        <span />
+        <span />
+      </p>
       <div className='project-skeleton-actions'>
         <span />
         <span />

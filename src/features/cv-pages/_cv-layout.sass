@@ -6,6 +6,11 @@
 
 $a4-ratio: calc(297 / 210)
 
+// The sheet's type is set in em, so one font size scales the whole CV: the
+// phone reflow, the A4 sheet on a wide screen, and the printed page.
+$a4-points: 595.3
+$body-points: 8.7
+
 @mixin page
   @include layout.page
 
@@ -59,6 +64,78 @@ $a4-ratio: calc(297 / 210)
   min-height: calc(var(--sheet-width) * #{$a4-ratio})
   width: var(--sheet-width)
 
+/// The sheet reflowed on a phone: its type, which every size inside it scales
+/// with, and its margins.
+@mixin sheet
+  @include typography.leading-item
+
+  --radius-photo: 0.9em
+  --text-sheet-name: 2.5em
+  --text-sheet-heading: 1.35em
+  --text-sheet-entry: 1.2em
+  --text-sheet-subentry: 1.1em
+  --text-sheet-link: 0.95em
+  --text-sheet-term: 0.82em
+
+  font-size: var(--text-s)
+  padding-block: var(--space-l) var(--space-2xl)
+  padding-left: var(--gutter-left)
+  padding-right: var(--gutter-right)
+
+/// The sheet's type once it is set at A4, scaled to the sheet's width.
+@mixin sheet-type-at-a4
+  --text-sheet-name: 3.6em
+
+  @include typography.leading-dense
+
+  font-size: calc(var(--sheet-width) * #{$body-points} / #{$a4-points})
+  padding: 3.5em 3.9em
+
+/// The name, the role and the standing, above the columns.
+@mixin top
+  display: grid
+  gap: 0.35em
+  padding-bottom: 0.6em
+
+/// At A4 the standing moves beside the role, the name above them.
+@mixin top-at-a4
+  align-items: end
+  column-gap: 2em
+  grid-template-columns: minmax(0, 1fr) auto
+
+@mixin name
+  @include typography.heading
+
+  font-size: var(--text-sheet-name)
+
+@mixin columns
+  display: grid
+  gap: 1.4em
+  margin-top: 1.2em
+
+@mixin columns-at-a4
+  column-gap: 2.4em
+  grid-template-columns: 15.5em minmax(0, 1fr)
+
+/// The aside and the main column alike.
+@mixin column
+  align-content: start
+  display: grid
+  gap: 1.2em
+
+@mixin column-at-a4
+  gap: 1.05em
+
+@mixin photo
+  aspect-ratio: 1
+  border-radius: var(--radius-photo)
+  display: block
+  height: auto
+  width: 8rem
+
+@mixin photo-at-a4
+  width: 9.6em
+
 /// Where the sheet is set at A4 on a screen, and how wide.
 @mixin a4-on-screen
   @media screen
@@ -69,6 +146,18 @@ $a4-ratio: calc(297 / 210)
   @media screen
     @include layout.container-wide(80rem)
       --sheet-width: 240mm
+
+/// The document around the plain CV: a printed page's margins, on white.
+@mixin plain-root
+  --gutter: 14mm
+  --page-padding: 8mm
+
+  background: oklch(1 0 0)
+  color-scheme: light
+
+  body
+    background: oklch(1 0 0)
+    color: oklch(0 0 0)
 
 /// The plain CV: one column of print-sized type, in a printed page's margins.
 @mixin plain-page
