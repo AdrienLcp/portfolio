@@ -1,12 +1,6 @@
 // Side-effect: what travels from one page to the next beyond the skeleton's
-// cross-fade, loaded once from globals.sass. The reduced-motion sheet of
+// fade, loaded once from globals.sass. The reduced-motion sheet of
 // @adrienlcp/styles stops every one of these: the page still swaps, unmoved.
-
-// A page is set on the site's paper rather than its own: the arriving one
-// carries the paper, or the page it fades in over shows through it until it
-// leaves, every line of both read at once.
-::view-transition-new(.fade-reveal)
-  background: var(--paper)
 
 // A project's name and tagline carried from where one page set them to where
 // the next does: the index row to the page's head, a neighbour's name to the

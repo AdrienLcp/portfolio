@@ -4,14 +4,17 @@ import { NotFoundPage } from '@/features/not-found/not-found-page'
 import { LocalePrefixedRoutes } from '@/infrastructure/router/locale-prefixed-routes'
 import { BARE_PATHS, localizedPaths } from '@/infrastructure/router/navigation'
 import { NegotiatedLocaleRedirect } from '@/infrastructure/router/negotiated-locale-redirect'
-import { RootRoute, rootLoader } from '@/infrastructure/router/root-route'
+import {
+  ROOT_ROUTE_ID,
+  RootRoute,
+  rootLoader
+} from '@/infrastructure/router/root-route'
 import { ErrorScreen } from '@/presentation/error-screen'
 import {
   DEFAULT_LOCALE,
   isLocale,
   type Locale
 } from '@/presentation/i18n/locale'
-import { RouteFallback } from '@/presentation/route-fallback'
 
 type LocalizedPath = (typeof localizedPaths)[keyof typeof localizedPaths]
 
@@ -137,7 +140,8 @@ export const routes: RouteObject[] = [
       { Component: NotFoundPage, path: '*' }
     ],
     ErrorBoundary: ErrorScreen,
-    HydrateFallback: RouteFallback,
+    HydrateFallback: RootRoute,
+    id: ROOT_ROUTE_ID,
     loader: ({ params }) => rootLoader({ locale: localeParam(params) }),
     shouldRevalidate: ({ currentParams, nextParams }) =>
       currentParams.locale !== nextParams.locale
