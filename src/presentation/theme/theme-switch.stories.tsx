@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import { ThemeSwitch } from './theme-switch'
 
@@ -23,10 +23,11 @@ export const SetsTheChoice: Story = {
     const root = document.documentElement
 
     await userEvent.click(canvas.getByRole('radio', { name: 'Dark' }))
-    await expect(root).toHaveAttribute('data-theme', 'dark')
+    // The theme turns inside a view transition's update callback, a frame after the press.
+    await waitFor(() => expect(root).toHaveAttribute('data-theme', 'dark'))
     await expect(canvas.getByRole('radio', { name: 'Dark' })).toBeChecked()
 
     await userEvent.click(canvas.getByRole('radio', { name: 'Auto' }))
-    await expect(root).not.toHaveAttribute('data-theme')
+    await waitFor(() => expect(root).not.toHaveAttribute('data-theme'))
   }
 }
