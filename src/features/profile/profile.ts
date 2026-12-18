@@ -7,7 +7,7 @@ import type { Locale } from '@/presentation/i18n/locale'
  * width exists as AVIF and WebP.
  */
 export const PROFILE_CROPS = {
-  portrait: { heightPerWidth: 5 / 4, widths: [352, 704, 840] },
+  portrait: { heightPerWidth: 5 / 4, widths: [360, 720] },
   square: { heightPerWidth: 1, widths: [112, 168, 480] }
 } as const
 

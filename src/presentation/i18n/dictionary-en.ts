@@ -76,7 +76,7 @@ export const EN_DICTIONARY = defineDictionary({
       date: { month: { month: 'long', year: 'numeric' } }
     }),
     phone: 'Phone',
-    photo: 'Adrien Lacourpaille, smiling, in a pale pink shirt',
+    photo: 'Adrien Lacourpaille, smiling, in a white shirt',
     plainNote:
       'The ATS version is the same CV in one plain column, for recruitment software.',
     present: 'present',
