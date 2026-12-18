@@ -85,7 +85,7 @@ export const PROJECTS_TEXT_EN = {
     ],
     releaseCategory: 'party games · live',
     screenshotAlt:
-      'Mêlée’s console: the board around the table, three drawn teams, the code to join and the evening’s running order',
+      'Mêlée’s console: the board across the top, six players in, the code to join and the evening’s running order',
     summary:
       'A shelf of party games turned into a made-to-measure evening. The host lines it up game after game from a console, everyone plays on their phone, and a wall on the TV keeps the board, the teams and the score from one game to the next.',
     tagline:

@@ -92,7 +92,7 @@ export const PROJECTS_TEXT_FR: Record<
     ],
     releaseCategory: 'jeux de soirée · en ligne',
     screenshotAlt:
-      'Console de Mêlée : le plateau autour de la table, trois équipes tirées, le code pour rejoindre et l’ordre des jeux de la soirée',
+      'Console de Mêlée : le plateau en haut de l’écran, six joueurs arrivés, le code pour rejoindre et l’ordre des jeux de la soirée',
     summary:
       'Une étagère de jeux de soirée qui devient une soirée sur mesure. L’animateur l’enchaîne jeu après jeu depuis une console, chacun joue sur son téléphone, et un mur sur la télé tient le plateau, les équipes et les scores d’un jeu à l’autre.',
     tagline:
