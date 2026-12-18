@@ -1,4 +1,4 @@
-import { PROFILE_PHOTO, type Profile } from '@/features/profile/profile'
+import { type Profile, profilePhotoPath } from '@/features/profile/profile'
 import { homePathFor } from '@/infrastructure/router/navigation'
 import type { Locale } from '@/presentation/i18n/locale'
 
@@ -35,7 +35,7 @@ export const structuredDataDocumentFor = ({
           addressCountry: 'FR',
           addressLocality: 'Nantes'
         },
-        image: `${origin}${PROFILE_PHOTO.path}`,
+        image: `${origin}${profilePhotoPath('square', 480, 'webp')}`,
         jobTitle: role,
         name,
         sameAs: [links.github, links.linkedin],

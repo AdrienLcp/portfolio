@@ -3,7 +3,7 @@ import type React from 'react'
 import type { Step } from '@/features/about/domain/about'
 import { useAboutData } from '@/features/about/infrastructure/about-loader'
 import { ContactInvite } from '@/features/contact/contact-invite'
-import { PROFILE_PHOTO } from '@/features/profile/profile'
+import { ProfilePhoto } from '@/features/profile/profile-photo'
 import { isReleasedApp } from '@/features/project-pages/this-site'
 import type { Project } from '@/features/projects/project'
 import {
@@ -47,12 +47,11 @@ const AboutHero: React.FC<AboutHeroProps> = ({ stack }) => {
           <p className='about-stack'>{stack}</p>
         </div>
       </div>
-      <img
+      <ProfilePhoto
         alt={translate('cv.photo')}
         className='about-photo'
-        height={PROFILE_PHOTO.size}
-        src={PROFILE_PHOTO.path}
-        width={PROFILE_PHOTO.size}
+        crop='portrait'
+        sizes='22rem'
       />
     </section>
   )

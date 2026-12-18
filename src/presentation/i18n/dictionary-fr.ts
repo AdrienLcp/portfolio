@@ -75,7 +75,7 @@ export const FR_DICTIONARY = defineDictionary({
       date: { month: { month: 'long', year: 'numeric' } }
     }),
     phone: 'Téléphone',
-    photo: 'Adrien Lacourpaille, souriant, en chemise sombre',
+    photo: 'Adrien Lacourpaille, souriant, en chemise rose pâle',
     plainNote:
       'La version ATS est le même CV sur une seule colonne sobre, pour les logiciels de recrutement.',
     present: 'aujourd’hui',

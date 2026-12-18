@@ -1,6 +1,6 @@
 import type React from 'react'
 
-import { PROFILE_THUMBNAILS } from '@/features/profile/profile'
+import { ProfilePhoto } from '@/features/profile/profile-photo'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 
 /** Who this is, what he does by day and by night, and that he is looking. */
@@ -15,16 +15,11 @@ export const HomeHero: React.FC = () => {
       </h1>
       <p className='hero-lead'>{translate('home.hero.lead')}</p>
       <div className='hero-status'>
-        <img
+        <ProfilePhoto
           alt={translate('home.hero.photo')}
           className='hero-photo'
-          height={56}
+          crop='square'
           sizes='3.5rem'
-          src={PROFILE_THUMBNAILS[0].path}
-          srcSet={PROFILE_THUMBNAILS.map(
-            ({ path, size }) => `${path} ${size}w`
-          ).join(', ')}
-          width={56}
         />
         <p>
           <strong>

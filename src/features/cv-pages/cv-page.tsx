@@ -4,7 +4,8 @@ import type { Cv } from '@/features/cv/cv'
 import { displayUrl, formatPeriod, formatPhone } from '@/features/cv/cv-format'
 import { cvPdfPath } from '@/features/cv/cv-pdf-path'
 import { useCvData } from '@/features/cv-pages/cv-loader'
-import { PROFILE_PHOTO, type Profile } from '@/features/profile/profile'
+import type { Profile } from '@/features/profile/profile'
+import { ProfilePhoto } from '@/features/profile/profile-photo'
 import { Main } from '@/presentation/components/main'
 import { SiteLink } from '@/presentation/components/site-link/site-link'
 import { IndexedPageTitle } from '@/presentation/head/indexed-page-title'
@@ -110,12 +111,12 @@ const CvSheet: React.FC<CvSheetProps> = ({ cv, profile }) => {
           aria-label={translate('cv.sections.contact')}
           className='cv-aside'
         >
-          <img
+          {/* Asks for the largest file, which keeps the photo sharp in the PDF. */}
+          <ProfilePhoto
             alt={translate('cv.photo')}
             className='cv-photo'
-            height={PROFILE_PHOTO.size}
-            src={PROFILE_PHOTO.path}
-            width={PROFILE_PHOTO.size}
+            crop='square'
+            sizes='30rem'
           />
 
           <section aria-labelledby='cv-contact'>
