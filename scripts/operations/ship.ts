@@ -1,13 +1,26 @@
 import { setTimeout as wait } from 'node:timers/promises'
 
 import { HOSTING } from './hosting.ts'
-import { exitWithError, printStep, readCommand, runCommand } from './shell.ts'
+import {
+  exitOnHelp,
+  exitWithError,
+  printStep,
+  readCommand,
+  runCommand
+} from './shell.ts'
 
-/**
- * `pnpm ship` — pushes `main`, watches the CI run, then waits for Cloudflare
- * Pages, which builds and deploys the push on its own through the GitHub app.
- * Nothing is built or deployed from this machine.
- */
+exitOnHelp(`pnpm ship — pushes main, follows the CI run, then waits for Cloudflare
+Pages, which builds and deploys the push on its own through the GitHub app.
+Nothing is built or deployed from this machine. Run it to deploy, once the
+work is committed on main.
+
+Usage: pnpm ship [-h, --help]
+
+Needs main checked out, everything committed, origin/main pulled; gh logged
+in to follow the run and the deploy (without it, the push is done and the
+pages to watch printed).
+Exits 0 once deployed (or pushed without gh), 1 when a check refuses, the push
+fails, the CI run fails or the Pages deploy fails. docs/operations/deploying.md`)
 
 const SCOPE = 'ship'
 const CI_WORKFLOW = 'ci.yml'

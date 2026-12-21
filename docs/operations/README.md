@@ -14,14 +14,16 @@ errors met most often.
 
 ## Scripts
 
-Every operation is one command; `--help` on `cv:pdf`, `share:images` and
-`coverage:read` says what each does, what it needs and how it exits; `ship`
-and `lighthouse` take no `--help` (on `ship` it pushes). Exit codes: `0` done, `1` a step
-failed or the state was refused (the message says which).
+Every operation is one command; `--help` on any of them but `deps:upgrade`
+(a chain of pnpm commands, which runs anyway) says what it does,
+what it needs and how it exits. Exit codes: `0` done, `1` a step failed or
+the state was refused (the message says which); `ci:watch` exits `2` on a bad
+option and, with `--no-wait`, `3` on a run still going.
 
 | Command                     | What it is for, and when                                                                                     | Writes                                                |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
 | `pnpm ship`                 | Push `main` and follow the CI run and the Cloudflare Pages deploy; to deploy                                 | pushes `main`                                         |
+| `pnpm ci:watch [<sha>]`     | The CI run of a commit, job by job, and the failing log when it is red; after a push, or to read a failure   | nothing                                               |
 | `pnpm deps:upgrade`         | Every dependency, pnpm and Biome's config to their latest; when updating them                                | `package.json`, the lockfile                          |
 | `pnpm lighthouse [<path>…]` | Accessibility, best practices and SEO at 100 on every page of the built `dist`; before shipping a UI change  | `lighthouse-reports/` (ignored)                       |
 | `pnpm cv:pdf`               | The CV's four PDFs, each checked to fit one A4 sheet; after a change to the CV's content, layout or photo    | `public/cv/*.pdf`                                     |

@@ -7,6 +7,25 @@ import lighthouse, { type Config, type Flags } from 'lighthouse'
 import desktopConfig from 'lighthouse/core/config/desktop-config.js'
 import { chromium } from 'playwright'
 
+import { exitOnHelp } from './operations/shell.ts'
+
+exitOnHelp(`pnpm lighthouse — audits every page of the sitemap, and the printable
+CVs, on a phone and a desktop, light and dark, and fails unless each scores 100
+in accessibility, best practices and SEO (the dark pass and the noindex CVs
+answer to fewer categories). Run it after pnpm build, before shipping a change
+a visitor sees.
+
+Usage: pnpm lighthouse [<path>…] [--quick] [-h, --help]
+
+  <path>                     audit only these paths of the sitemap
+  --quick                    one locale, one screen, one theme (pnpm lighthouse:quick)
+  LIGHTHOUSE_BASE_URL        audit that deployment instead of the built dist
+  LIGHTHOUSE_DEBUGGING_PORT  pin the browser's debugging port
+
+Needs pnpm build first (it serves dist with wrangler pages dev on port 8795)
+and Chromium for Playwright. Writes its reports to lighthouse-reports/.
+Exits 0 when every page scores 100, 1 otherwise.`)
+
 /**
  * Every page scores 100 in accessibility, best practices and SEO, or the run
  * fails. The CV says so, so it has to be true on every commit. No performance
