@@ -7,6 +7,19 @@ import { createServer } from 'vite'
 import { cvPdfPath } from '../src/features/cv/cv-pdf-path'
 import { LOCALES } from '../src/presentation/i18n/locale'
 
+const USAGE = `pnpm cv:pdf — print the CV to its four PDFs (designed and plain, English and French) under public/cv/.
+
+When: after any change to the CV's content, layout or photo; commit the PDFs with it.
+Usage: pnpm cv:pdf
+Needs: Playwright's Chromium (pnpm exec playwright install chromium).
+Writes: public/cv/*.pdf, nothing else. No --dry-run: it only rewrites tracked files git can restore.
+Exits 0 when the four PDFs are written, 1 when a page prints over one A4 sheet or a step fails.`
+
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  process.stdout.write(`${USAGE}\n`)
+  process.exit(0)
+}
+
 const CHROMIUM_PRINT_DPI = 96
 const MM_PER_INCH = 25.4
 

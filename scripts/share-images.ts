@@ -6,6 +6,19 @@ import { createServer } from 'vite'
 
 import { OPEN_GRAPH_IMAGE_SIZE } from '../src/presentation/head/open-graph-image'
 
+const USAGE = `pnpm share:images — render the share card and the bitmap icons from their sources.
+
+When: after a change to scripts/share-card.* (the link preview) or public/favicon.svg; commit the images with it.
+Usage: pnpm share:images
+Needs: Playwright's Chromium (pnpm exec playwright install chromium).
+Writes: public/og.png, public/apple-touch-icon.png, public/favicon-96.png, public/favicon.ico. No --dry-run: tracked files git can restore.
+Exits 0 when the four images are written, 1 when a step fails.`
+
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  process.stdout.write(`${USAGE}\n`)
+  process.exit(0)
+}
+
 const PUBLIC_DIR = join(import.meta.dirname, '..', 'public')
 
 /** iOS rounds the corners itself, so the square is full-bleed. */

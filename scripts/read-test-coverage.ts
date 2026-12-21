@@ -11,6 +11,19 @@ import viteConfig from '../vite.config.ts'
 import { highlightedExcerpts } from './highlighted-excerpts.ts'
 import { readJsonFile } from './read-json-file'
 
+const USAGE = `pnpm coverage:read — run each showcased project's test:coverage and record its line coverage for its project page.
+
+When: before refreshing the projects' figures, e.g. after a project gained or lost tests.
+Usage: pnpm coverage:read
+Needs: every project's repository cloned beside this one under its own name, its dependencies installed.
+Writes: src/features/projects/test-coverage-figures.ts here, and each project's own coverage/ output. No --dry-run.
+Exits 0 when every figure is written, 1 when a repository's test:coverage fails or its summary is missing.`
+
+if (process.argv.includes('--help') || process.argv.includes('-h')) {
+  process.stdout.write(`${USAGE}\n`)
+  process.exit(0)
+}
+
 /** Every project's repository is cloned beside this one, under its own name. */
 const REPOSITORIES_DIR = join(import.meta.dirname, '..', '..')
 

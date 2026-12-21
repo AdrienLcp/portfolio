@@ -12,6 +12,22 @@ errors met most often.
 | Secrets                 | —                   | [secrets.md](secrets.md)                             |
 | A step broke            | —                   | [troubleshooting.md](troubleshooting.md)             |
 
+## Scripts
+
+Every operation is one command; `--help` on `cv:pdf`, `share:images` and
+`coverage:read` says what each does, what it needs and how it exits; `ship`
+and `lighthouse` take no `--help` (on `ship` it pushes). Exit codes: `0` done, `1` a step
+failed or the state was refused (the message says which).
+
+| Command                     | What it is for, and when                                                                                     | Writes                                                |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- |
+| `pnpm ship`                 | Push `main` and follow the CI run and the Cloudflare Pages deploy; to deploy                                 | pushes `main`                                         |
+| `pnpm deps:upgrade`         | Every dependency, pnpm and Biome's config to their latest; when updating them                                | `package.json`, the lockfile                          |
+| `pnpm lighthouse [<path>…]` | Accessibility, best practices and SEO at 100 on every page of the built `dist`; before shipping a UI change  | `lighthouse-reports/` (ignored)                       |
+| `pnpm cv:pdf`               | The CV's four PDFs, each checked to fit one A4 sheet; after a change to the CV's content, layout or photo    | `public/cv/*.pdf`                                     |
+| `pnpm share:images`         | The link-preview card and the bitmap icons; after a change to `scripts/share-card.*` or `public/favicon.svg` | `public/og.png`, the touch icon, `favicon-96`, `.ico` |
+| `pnpm coverage:read`        | Each showcased project's line coverage, read by running its `test:coverage` in the clone beside this one     | `src/features/projects/test-coverage-figures.ts`      |
+
 ## Where things live
 
 | What                | Where                                                                                                                     |
