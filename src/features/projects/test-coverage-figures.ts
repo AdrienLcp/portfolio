@@ -9,5 +9,5 @@ export const TEST_COVERAGE_FIGURES = {
   pastime: { lines: 54.64, readOn: '2026-10-08' },
   scoreboard: { lines: 36.36, readOn: '2026-10-04' },
   seance: { lines: 13.78, readOn: '2026-10-02' },
-  tally: { lines: 30.62, readOn: '2026-12-26' }
+  tally: { lines: 31.39, readOn: '2026-12-26' }
 } as const

@@ -213,7 +213,7 @@ export const PROJECTS_TEXT_EN = {
   tally: {
     coverageScope: 'the rules of each game and the draw',
     highlights: [
-      'Six games, each scored by its own rules: pétanque, Finnish skittles, yams, belote, coinche, and tarot at three, four or five players.',
+      'Seven games, each scored by its own rules: pétanque, Finnish skittles, darts, yams, belote, coinche and tarot; and a free sheet for any other game counted in points.',
       'The rules are read in the text each federation or maker publishes, and that text’s worked examples are the tests of the count.',
       'A sheet keeps the ordered list of what happened, never the score: an entry of an hour ago is corrected or taken back, and every total after it follows.',
       'A sheet offers only what the rules take, so nobody at the table meets an error message.',

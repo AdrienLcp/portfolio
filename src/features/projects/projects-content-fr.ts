@@ -220,7 +220,7 @@ export const PROJECTS_TEXT_FR: Record<
   tally: {
     coverageScope: 'les règles de chaque jeu et le tirage au sort',
     highlights: [
-      'Six jeux, chacun compté selon ses propres règles : pétanque, quilles finlandaises, yams, belote, coinche, et tarot à trois, quatre ou cinq.',
+      'Sept jeux, chacun compté selon ses propres règles : pétanque, quilles finlandaises, fléchettes, yams, belote, coinche et tarot ; et une feuille libre pour tout autre jeu à points.',
       'Les règles sont lues dans le texte que publie chaque fédération ou chaque éditeur, et les exemples chiffrés de ce texte sont les tests du calcul.',
       'Une feuille garde la suite de ce qui s’est passé, jamais le score : une saisie vieille d’une heure se corrige ou se retire, et tous les totaux suivants se refont.',
       'Une feuille ne propose que ce que les règles acceptent : personne autour de la table ne tombe sur un message d’erreur.',
