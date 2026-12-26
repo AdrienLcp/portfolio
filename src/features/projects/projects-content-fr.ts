@@ -216,5 +216,28 @@ export const PROJECTS_TEXT_FR: Record<
       'Un programme au poids du corps dessiné comme un manuel de gymnastique, une planche par mouvement. Il guide une séance de trente minutes, tient un journal et trace les courbes de progrès — installable, hors ligne, avec des rappels, et chaque chiffre gardé sur l’appareil.',
     tagline:
       'Un manuel d’entraînement qui marche hors ligne et se souvient de tout, sur l’appareil seul.'
+  },
+  tally: {
+    coverageScope: 'les règles de chaque jeu et le tirage au sort',
+    highlights: [
+      'Six jeux, chacun compté selon ses propres règles : pétanque, quilles finlandaises, yams, belote, coinche, et tarot à trois, quatre ou cinq.',
+      'Les règles sont lues dans le texte que publie chaque fédération ou chaque éditeur, et les exemples chiffrés de ce texte sont les tests du calcul.',
+      'Une feuille garde la suite de ce qui s’est passé, jamais le score : une saisie vieille d’une heure se corrige ou se retire, et tous les totaux suivants se refont.',
+      'Une feuille ne propose que ce que les règles acceptent : personne autour de la table ne tombe sur un message d’erreur.',
+      'Elle tire aussi au sort qui commence, les équipes ou l’ordre de jeu, jusqu’à cinq doigts posés sur l’écran : la limite a d’abord été mesurée sur deux vrais téléphones.',
+      'Installable, hors ligne après la première visite, en français et en anglais, claire et sombre ; une sauvegarde JSON emporte les feuilles sur un autre téléphone.'
+    ],
+    keyFacts: [
+      'Les règles de chaque jeu viennent de sa fédération ou de son éditeur, et leurs exemples chiffrés sont des tests.',
+      'Le score se déduit d’un journal de saisies : chacune se corrige, même ancienne.',
+      'Sans serveur ni compte : hors ligne, tout reste sur le téléphone.'
+    ],
+    releaseCategory: 'feuille de score · installable, hors ligne',
+    screenshotAlt:
+      'Tally sur trois téléphones : la liste des jeux, une partie de tarot à cinq et une grille de yams',
+    summary:
+      'La feuille de score d’un jeu qu’on joue autour d’une table, sur un seul téléphone qui passe de main en main. Elle connaît les règles : un contrat de tarot, une donne coinchée, un score aux quilles qui retombe à 25. Une erreur se corrige à tout moment, et toute l’app s’installe et marche hors ligne.',
+    tagline:
+      'La feuille de score qui connaît les règles du jeu posé sur la table.'
   }
 }

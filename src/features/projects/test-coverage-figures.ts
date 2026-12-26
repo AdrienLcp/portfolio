@@ -8,5 +8,6 @@ export const TEST_COVERAGE_FIGURES = {
   packages: { lines: 96.02, readOn: '2026-10-02' },
   pastime: { lines: 54.64, readOn: '2026-10-08' },
   scoreboard: { lines: 36.36, readOn: '2026-10-04' },
-  seance: { lines: 13.78, readOn: '2026-10-02' }
+  seance: { lines: 13.78, readOn: '2026-10-02' },
+  tally: { lines: 30.62, readOn: '2026-12-26' }
 } as const

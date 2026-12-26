@@ -17,6 +17,7 @@ describe('projects api', () => {
         'pastime',
         'arbor',
         'list',
+        'tally',
         'packages'
       ])
       expect(projects.data[0]?.tagline).toBe(

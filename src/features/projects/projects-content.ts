@@ -295,6 +295,36 @@ export const PROJECTS: ProjectFacts[] = [
     ]
   },
   {
+    coverage: TEST_COVERAGE_FIGURES.tally,
+    icon: '/images/icons/tally.svg',
+    kind: 'app',
+    links: {
+      live: 'https://tally.adrienlcp.com',
+      repository: 'https://github.com/AdrienLcp/tally'
+    },
+    locales: ['fr', 'en'],
+    name: 'Tally',
+    release: {
+      entered: '2026-12-26',
+      installs: [
+        'biome-config',
+        'browser',
+        'i18n',
+        'react',
+        'react-aria',
+        'result',
+        'safe-storage',
+        'styles',
+        'theme-preference',
+        'tsconfig'
+      ],
+      shortName: 'Tal.',
+      state: 'live'
+    },
+    slug: 'tally',
+    stack: ['TypeScript', 'React', 'PWA', 'Workbox', 'Zod', 'Vitest']
+  },
+  {
     coverage: TEST_COVERAGE_FIGURES.packages,
     icon: '/images/icons/packages.svg',
     kind: 'library',

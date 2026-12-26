@@ -209,5 +209,27 @@ export const PROJECTS_TEXT_EN = {
       'A bodyweight training programme drawn as a gymnastics manual, one plate per movement. It guides a thirty-minute session, keeps a journal and draws the progress curves — installable, offline, with reminders, and with every number kept on the device.',
     tagline:
       'A training manual that works offline and remembers everything, on the device alone.'
+  },
+  tally: {
+    coverageScope: 'the rules of each game and the draw',
+    highlights: [
+      'Six games, each scored by its own rules: pétanque, Finnish skittles, yams, belote, coinche, and tarot at three, four or five players.',
+      'The rules are read in the text each federation or maker publishes, and that text’s worked examples are the tests of the count.',
+      'A sheet keeps the ordered list of what happened, never the score: an entry of an hour ago is corrected or taken back, and every total after it follows.',
+      'A sheet offers only what the rules take, so nobody at the table meets an error message.',
+      'It also draws who starts, the teams or the order of play, with up to five fingers on the screen: the limit was measured on two real phones first.',
+      'Installable, offline after the first visit, French and English, light and dark; a JSON backup carries the sheets to another phone.'
+    ],
+    keyFacts: [
+      'Each game’s rules come from its federation or its maker, and their worked examples are tests.',
+      'The score is derived from a log of entries: any of them can be corrected, however old.',
+      'No server, no account: offline, everything kept on the phone.'
+    ],
+    releaseCategory: 'score sheet · installable, offline',
+    screenshotAlt:
+      'Tally on three phones: the list of games, a game of tarot at five and a yams grid',
+    summary:
+      'The score sheet of a game played around a table, on one phone passed from hand to hand. It knows the rules of the game: a tarot contract, a coinched deal, a skittles score that falls back to 25. A wrong entry is corrected at any time, and the whole app installs and works offline.',
+    tagline: 'The score sheet that knows the rules of the game on the table.'
   }
 } satisfies Record<string, ProjectText>
