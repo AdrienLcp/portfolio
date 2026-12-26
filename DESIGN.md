@@ -212,6 +212,7 @@ The page is cool paper and ink with one violet. Violet marks whatever is pointed
 The frame never borrows a project's domain. A party game, a training app and a public-records site each enter the index as a name and a picture; the index around them does not change. Light and dark are the same roles, declared once as `light-dark()` pairs, and every motion has a still equivalent for readers who ask for reduced motion.
 
 **Key Characteristics:**
+
 - Project names set huge (up to 6rem), as large as the hero's name.
 - A screenshot that trails the pointer over the names; on touch or narrow screens the names stand alone and the picture waits inside each project.
 - Rows unfold in place rather than navigating away.
@@ -313,6 +314,7 @@ Strokes are rare. Icons are drawn at 1.75 with round caps and joins. A field has
 ### Buttons (pills)
 
 Quiet, round-ended and confident: one solid pill per group, the rest softer.
+
 - **Shape:** fully rounded (999px), 2.75rem tall, 1.1rem side padding, label-large lettering trimmed to its capitals so it centres optically; an optional icon sits before the label at 1.15em.
 - **Ink:** Ink fill, Paper text; on hover it turns Pointer Violet. For the one action a group is for (play, see it live, send).
 - **Line:** Soft Surface fill, Ink text, no border; on hover Pressed Surface. Beside the ink pill (source code, a second action). On a surface block it sits on Paper instead.
@@ -360,6 +362,7 @@ Each other address (GitHub, LinkedIn, npm, the CV) is its own Soft Surface tile 
 ### Project Index (signature)
 
 The home page's centre. Each project is a toggle button: its name at index size, its tagline in Soft Ink beside it on the baseline (36ch), and a 2.5rem Soft Surface plus disc at the far right.
+
 - **Pointing:** the pointed name turns violet over 280ms (`--transition-base`) and every other name and tagline fades to Faded Ink.
 - **Following preview:** a 16:10 screenshot, clamp(18rem, 26vw, 24rem) wide, 14px corners, lifted shadow, fixed over the page. It fades in from 90% scale (280ms opacity, 560ms scale), keeps 48px right of the pointer and 40px clear of the text, stays 16px inside the viewport, and closes 16% of the gap to the pointer each frame. It leans into its motion up to 8 degrees either way around a resting -2 degrees. Moving between names crossfades the image (280ms). Keyboard focus snaps the preview to the row instead of gliding.
 - **Unfolding:** clicking opens the row in place: the panel grows from `0fr` to `1fr` over 560ms (`--transition-slow`), the plus disc fills with Ink and turns 45 degrees into a cross alongside it. Inside: the summary, key facts with violet dots, then an ink pill, a line pill and a caps link, beside a 16:10 screenshot on the lifted shadow. A folded panel leaves the accessibility tree and find-in-page once the fold has finished.

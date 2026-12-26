@@ -13,8 +13,8 @@ const config: StorybookConfig = {
     '@storybook/addon-vitest'
   ],
   framework: '@storybook/react-vite',
-  staticDirs: ['../public'],
   stories: ['../src/**/*.stories.@(ts|tsx)'],
+  storySorts: [{ order: ['Foundations', 'Components'] }],
   viteFinal: withoutFlakyLazyCssChunks
 }
 

@@ -86,12 +86,7 @@ const preview: Preview = {
   parameters: {
     a11y: { test: 'error' },
     backgrounds: { disable: true },
-    layout: 'padded',
-    options: {
-      storySort: {
-        order: ['Foundations', 'Components']
-      }
-    }
+    layout: 'padded'
   }
 }
 

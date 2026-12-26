@@ -72,6 +72,5 @@ secrets and what to do when a step breaks: [`docs/operations/`](docs/operations/
 
 ## Known upstream issues
 
-- Storybook 10.6 calls `module.register()`, so every Vitest run prints Node 26's
-  `DEP0205` warning: [Storybook issue 35336](https://github.com/storybookjs/storybook/issues/35336),
-  fixed in Storybook 11.0.
+- `sass` stays on 1.x: Vite 8.4 accepts no other (its peer range is `^1.70.0`).
+  Move to sass 2 with the first stable Vite that takes it, expected in 8.5.

@@ -14,12 +14,7 @@ export type FoldedLine = {
 
 /** The few kinds of token the site's code colours tell apart. */
 export type TokenKind =
-  | 'call'
-  | 'comment'
-  | 'keyword'
-  | 'plain'
-  | 'string'
-  | 'type'
+  'call' | 'comment' | 'keyword' | 'plain' | 'string' | 'type'
 
 export type Token = {
   kind: TokenKind
