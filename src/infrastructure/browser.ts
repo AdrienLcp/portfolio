@@ -1,10 +1,11 @@
 import {
   copyText,
   prefersReducedMotion,
+  reloadPage,
   selectContents
 } from '@adrienlcp/browser'
 
-export { copyText, prefersReducedMotion, selectContents }
+export { copyText, prefersReducedMotion, reloadPage, selectContents }
 
 export const preferredLocales = (): readonly string[] => navigator.languages
 

@@ -5,6 +5,8 @@ import { SiteLink } from '@/presentation/components/site-link/site-link'
 import './blank-entry.sass'
 
 type BlankEntryProps = {
+  /** What to try before going back: it takes the ink, the way back steps beside it. */
+  action?: React.ReactNode
   backHref: string
   backLabel: string
   /** Printed under the note: the address asked for, the failure caught. */
@@ -19,6 +21,7 @@ type BlankEntryProps = {
  * there could not be shown: a title, the reason, and the way back.
  */
 export const BlankEntry: React.FC<BlankEntryProps> = ({
+  action,
   backHref,
   backLabel,
   detail,
@@ -33,7 +36,12 @@ export const BlankEntry: React.FC<BlankEntryProps> = ({
       <p className='blank-entry-note'>{note}</p>
       {detail !== undefined && <p className='blank-entry-detail'>{detail}</p>}
       <div className='blank-entry-actions'>
-        <SiteLink href={backHref} icon='back' variant='ink'>
+        {action}
+        <SiteLink
+          href={backHref}
+          icon='back'
+          variant={action === undefined ? 'ink' : 'line'}
+        >
           {backLabel}
         </SiteLink>
       </div>
