@@ -22,7 +22,7 @@ Usage: pnpm lighthouse [<path>…] [--quick] [-h, --help]
   LIGHTHOUSE_BASE_URL        audit that deployment instead of the built dist
   LIGHTHOUSE_DEBUGGING_PORT  pin the browser's debugging port
 
-Needs pnpm build first (it serves dist with wrangler pages dev on port 8795)
+Needs pnpm build first (it serves dist with pnpm preview:worker on port 8795)
 and Chromium for Playwright. Writes its reports to lighthouse-reports/.
 Exits 0 when every page scores 100, 1 otherwise.`)
 
@@ -40,14 +40,14 @@ Exits 0 when every page scores 100, 1 otherwise.`)
  * and no page-level emulation reaches it.
  *
  * `LIGHTHOUSE_BASE_URL` audits a deployment; otherwise the built `dist` is
- * served by Pages' own runtime, the same one the end-to-end journeys use.
+ * served by the Workers runtime, the same one the end-to-end journeys use.
  * `LIGHTHOUSE_DEBUGGING_PORT` pins the browser's debugging port; otherwise the
  * system hands out a free one, so two projects' runs never meet on it.
  */
 
 const ROOT = join(import.meta.dirname, '..')
 const REPORT_DIR = join(ROOT, 'lighthouse-reports')
-const PAGES_RUNTIME_PORT = 8795
+const WORKERS_RUNTIME_PORT = 8795
 
 const GATED_CATEGORIES = ['accessibility', 'best-practices', 'seo']
 
@@ -106,7 +106,7 @@ const startLocalServer = async (): Promise<{
   origin: string
   server: ChildProcess
 }> => {
-  const origin = `http://127.0.0.1:${PAGES_RUNTIME_PORT}`
+  const origin = `http://127.0.0.1:${WORKERS_RUNTIME_PORT}`
   const isPortTaken = await fetch(origin).then(
     () => true,
     () => false
@@ -118,15 +118,12 @@ const startLocalServer = async (): Promise<{
     )
   }
 
-  const server = spawn(
-    `pnpm exec wrangler pages dev dist --ip 127.0.0.1 --port ${PAGES_RUNTIME_PORT}`,
-    {
-      cwd: ROOT,
-      detached: process.platform !== 'win32',
-      shell: true,
-      stdio: 'ignore'
-    }
-  )
+  const server = spawn(`pnpm preview:worker --port ${WORKERS_RUNTIME_PORT}`, {
+    cwd: ROOT,
+    detached: process.platform !== 'win32',
+    shell: true,
+    stdio: 'ignore'
+  })
 
   for (let attempt = 0; attempt < 120; attempt++) {
     try {
@@ -137,7 +134,7 @@ const startLocalServer = async (): Promise<{
     }
   }
 
-  throw new Error(`Pages runtime never answered on ${origin}`)
+  throw new Error(`Workers runtime never answered on ${origin}`)
 }
 
 const stopServerProcessTree = (server: ChildProcess): void => {
@@ -234,15 +231,7 @@ const categoriesFor = (scheme: Scheme, path: string): string[] => {
   return GATED_CATEGORIES.filter((id) => indexed(path) || id !== 'seo')
 }
 
-/**
- * Pages serves every branch preview (`<branch>.<project>.pages.dev`) as
- * `noindex`, whatever the page says.
- */
-const isNoindexBranchPreview = /^[^.]+\.[^.]+\.pages\.dev$/.test(
-  new URL(origin).hostname
-)
-const indexed = (path: string): boolean =>
-  !isNoindexBranchPreview && !UNINDEXED_PATHS.includes(path)
+const indexed = (path: string): boolean => !UNINDEXED_PATHS.includes(path)
 
 try {
   const pathsNamedOnTheCommandLine = process.argv

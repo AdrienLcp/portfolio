@@ -12,7 +12,7 @@ pnpm validate    # everything CI runs, lighthouse aside
 
 ## Operations
 
-Cloudflare Pages builds and deploys every push to `main`. Shipping, hosting,
+The CI validates every push to `main`, then deploys it to a Cloudflare Worker. Shipping, hosting,
 secrets and what to do when a step breaks: [`docs/operations/`](docs/operations/README.md).
 
 ## Build

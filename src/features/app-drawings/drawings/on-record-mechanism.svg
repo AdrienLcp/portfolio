@@ -11,5 +11,5 @@
     <rect class="draw" height="56" pathLength="1" stroke-dasharray="4 4" style="--d:5" width="140" x="404" y="224"/>
   </g>
   <text class="fade soft" style="--d:0" text-anchor="middle" x="86" y="166">GitHub Actions</text>
-  <text class="fade soft" style="--d:4" text-anchor="middle" x="474" y="168">Cloudflare Pages</text>
+  <text class="fade soft" style="--d:4" text-anchor="middle" x="474" y="168">Cloudflare Workers</text>
 </svg>

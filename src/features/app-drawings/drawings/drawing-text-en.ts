@@ -109,7 +109,7 @@ export const DRAWING_TEXT_EN = {
     for: 'FOR',
     linksVotes: 'links to the votes it counts',
     mechanismTitle:
-      'Diagram: every night a GitHub Actions job asks the Assemblée’s open data whether anything changed; a new vote rebuilds only what changed and deploys to Cloudflare Pages, a quiet night downloads and deploys nothing',
+      'Diagram: every night a GitHub Actions job asks the Assemblée’s open data whether anything changed; a new vote rebuilds only what changed and deploys to Cloudflare Workers, a quiet night downloads and deploys nothing',
     newVote: 'new vote',
     nightly: 'Nightly',
     noNewVote: 'no new vote',

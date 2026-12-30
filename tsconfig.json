@@ -8,9 +8,11 @@
   "extends": "@adrienlcp/tsconfig/web-app.json",
   "include": [
     ".storybook/**/*",
+    "cloudflare.config.ts",
     "scripts",
     "src",
     "vite.config.ts",
+    "vite.worker.config.ts",
     "vitest.config.ts",
     "vitest.setup.ts"
   ]

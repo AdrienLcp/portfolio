@@ -105,8 +105,8 @@ export const CV: CvContent = {
       link: 'https://on-record.adrienlcp.com',
       name: 'on-record',
       summary: {
-        en: 'French deputies’ public votes, explained and sourced, with no server: nightly open-data ingest in GitHub Actions, ~750 prerendered pages on Cloudflare Pages.',
-        fr: 'Les votes publics des députés, expliqués et sourcés, sans serveur : ingestion nocturne de l’open data en GitHub Actions, ~750 pages prérendues sur Cloudflare Pages.'
+        en: 'French deputies’ public votes, explained and sourced, with no server: nightly open-data ingest in GitHub Actions, ~750 prerendered pages on Cloudflare Workers.',
+        fr: 'Les votes publics des députés, expliqués et sourcés, sans serveur : ingestion nocturne de l’open data en GitHub Actions, ~750 pages prérendues sur Cloudflare Workers.'
       },
       year: '2026'
     },

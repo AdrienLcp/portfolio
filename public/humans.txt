@@ -15,7 +15,7 @@ Language: English, French
 Standards: HTML, Sass, TypeScript
 Components: React 19, react-router, react-aria-components, zod, the @adrienlcp packages
 Software: Vite, Biome, Vitest, Playwright, Storybook
-Hosting: Cloudflare Pages
+Hosting: Cloudflare Workers
 Source: https://github.com/AdrienLcp/portfolio
 
 /* FOR THE CURIOUS */

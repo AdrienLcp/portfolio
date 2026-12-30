@@ -5,7 +5,7 @@ dist-ssr
 storybook-static
 *.tsbuildinfo
 *.env.local
-.wrangler
+.cloudflare
 e2e/test-results
 playwright-report
 lighthouse-reports

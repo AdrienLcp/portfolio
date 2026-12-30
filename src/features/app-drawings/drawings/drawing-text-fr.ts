@@ -110,7 +110,7 @@ export const DRAWING_TEXT_FR = {
     for: 'POUR',
     linksVotes: 'renvoie aux votes qu’il compte',
     mechanismTitle:
-      'Schéma : chaque nuit, un job GitHub Actions demande à l’open data de l’Assemblée si quelque chose a changé ; un nouveau vote ne reconstruit que ce qui a changé et déploie sur Cloudflare Pages, une nuit calme ne télécharge et ne déploie rien',
+      'Schéma : chaque nuit, un job GitHub Actions demande à l’open data de l’Assemblée si quelque chose a changé ; un nouveau vote ne reconstruit que ce qui a changé et déploie sur Cloudflare Workers, une nuit calme ne télécharge et ne déploie rien',
     newVote: 'nouveau vote',
     nightly: 'Chaque nuit',
     noNewVote: 'aucun vote',

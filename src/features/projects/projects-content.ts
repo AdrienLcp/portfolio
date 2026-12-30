@@ -86,7 +86,7 @@ export const PROJECTS: ProjectFacts[] = [
       'React',
       'Zod',
       'GitHub Actions',
-      'Cloudflare Pages',
+      'Cloudflare Workers',
       'Vitest'
     ]
   },

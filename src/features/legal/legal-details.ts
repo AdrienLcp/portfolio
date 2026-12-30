@@ -1,4 +1,4 @@
-/** Every site is hosted on Cloudflare Pages or Workers. */
+/** Every site is hosted on Cloudflare Workers. */
 export const HOST = {
   addressLines: ['101 Townsend St', 'San Francisco, CA 94107', 'USA'],
   name: 'Cloudflare, Inc.'

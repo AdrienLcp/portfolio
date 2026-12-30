@@ -49,6 +49,42 @@ jobs:
           path: lighthouse-reports
           if-no-files-found: ignore
 
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [validate, actionlint]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          cache: pnpm
+          node-version: 26
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build the site and its Storybook
+        run: pnpm build:site
+
+      # Deploys are not queued in a concurrency group: GitHub cancels, and mails,
+      # a run left waiting there. An older commit skips its deploy instead.
+      - name: Check this commit is still the head of main
+        id: head
+        run: |
+          head=$(git ls-remote origin refs/heads/main | cut -f1)
+          echo "is-head=$([ "$head" = "$GITHUB_SHA" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy
+        if: steps.head.outputs.is-head == 'true'
+        run: pnpm exec cf deploy ./dist
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_SEND_TELEMETRY: 'false'
+
   # Workflows break at run time: a typo in an expression or a context passes
   # as plain YAML and only fails when the step is reached.
   actionlint:

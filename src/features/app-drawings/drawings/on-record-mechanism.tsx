@@ -121,7 +121,7 @@ export const OnRecordMechanism: React.FC = () => {
             detail: `${text.newVote} · ${text.onlyWhatChanged}`,
             name: text.rebuild
           },
-          { detail: 'Cloudflare Pages', name: text.deploy },
+          { detail: 'Cloudflare Workers', name: text.deploy },
           {
             detail: `${text.noNewVote} · ${text.nothingDeployed}`,
             name: text.quietNight
